@@ -6,11 +6,11 @@
 	<script src="jquery-3.7.1.min.js"></script>
 	<script src="jquery-ui.min.js"></script>
 	<script src="lz-string.min.js"></script>
-	<script type="text/javascript" src="Calc-Scripts.js?v2.0102" defer></script>
+	<script type="text/javascript" src="Calc-Scripts.js?v2.0103" defer></script>
 	<script type="text/javascript" src="Basic-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Ship-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Array-DB.js?v2.0007"></script>
-	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0102">
+	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0103">
     <title>SWI - Station calculator V2.01</title>
 </head>
 <body>
@@ -64,36 +64,38 @@
 					</div>
 				</div>
 				<div class="App03">
-					<div id="ConstructionContainer" class="ExMenu DisNonC mw375" style>
-						<div><b class="Highlight">Construction resources</b></div>
-						<div>
-							<table id="ConstructionContent" class="DataContent">
-								<tbody>	
-								</tbody>
-							</table>
+					<div class="App03-row">
+						<div id="ConstructionContainer" class="ExMenu DisNonC mw375" style>
+							<div><b class="Highlight">Construction resources</b></div>
+							<div>
+								<table id="ConstructionContent" class="DataContent">
+									<tbody>	
+									</tbody>
+								</table>
+							</div>
 						</div>
-					</div>
-					<div id="PopulationContainer" class="ExMenu DisNonC mw375">
-						<div><b class="Highlight">Population</b></div>
-						<div>
-							<table id="PopulationContent" class="DataContent">
-								<tbody>	
-								</tbody>
-							</table>
+						<div id="PopulationContainer" class="ExMenu DisNonC mw375">
+							<div><b class="Highlight">Population</b></div>
+							<div>
+								<table id="PopulationContent" class="DataContent">
+									<tbody>	
+									</tbody>
+								</table>
+							</div>
 						</div>
-					</div>
-					<div id="RawContainer" class="ExMenu DisNonC mw375 ExMenu DisNonC mw375A">
-						<div><b class="Highlight">Raw Resources</b></div>
-						<div>
-							<table id="RawContent" class="DataContent">
-								<thead>
-									<tr >
-										<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u><th><u class="Highlight">Storage Tot</u></th>
-									</tr>
-								</thead>
-								<tbody>	
-								</tbody>
-							</table>
+						<div id="RawContainer" class="ExMenu DisNonC mw375 ExMenu DisNonC mw375A">
+							<div><b class="Highlight">Raw Resources</b></div>
+							<div>
+								<table id="RawContent" class="DataContent">
+									<thead>
+										<tr >
+											<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u></th><th><u class="Highlight">Storage Tot</u></th>
+										</tr>
+									</thead>
+									<tbody>	
+									</tbody>
+								</table>
+							</div>
 						</div>
 					</div>
 				</div>
@@ -102,6 +104,7 @@
 	</div>
     <div class="Gr-item3">
 		<div class="Op2 h100i">
+			<div Class="OpCon"><div class="C-H" title="Recalculate automatically whenever a module quantity changes."><label for="AutoCalc">Auto-calculate</label></div><div><input type="checkbox" id="AutoCalc"></div></div>
 			<div Class="OpCon"><div class="C-H" title="Select this style module, and if its not arround grab any other.">Module preference: </div><div><select class="h40 w100" id="StylePref"></select></div></div>
 			<div Class="OpCon"><div class="C-H" title="Can I downscale your own input if calculations suggest you need less?">Downscaling allowed: </div><div><select class="h40 w100" id="ScalePref"><option value="0">No keep it</option><option value="1" selected>Downscale</option></select></div></div>
 			<div Class="OpCon"><div class="C-H" title="Every sector has a % of sunlight. Usually between (0-400%)">Sunlight (%): </div><div><input id="SunPref" class="h34 w100" type="number" value="100"></div></div>

@@ -38,7 +38,7 @@ a{color: var(--Li1);} a:visited{color: }
 #DataContent thead tr th:nth-last-of-type(1), #DataContent tbody tr td:nth-last-of-type(1){width: 60px;}
 #CalcContent thead tr th, #CalcContent tbody tr td{text-align: left; padding-right: 1px;}
 #CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;}
-#CalcContent thead tr th:nth-of-type(n+3), #CalcContent tbody tr td:nth-of-type(n+3){min-width: 85px; padding-left: 6px; text-align: right;}
+#CalcContent thead tr th:nth-of-type(n+3), #CalcContent tbody tr td:nth-of-type(n+3){width: 105px; min-width: 105px; padding-left: 6px; text-align: right;}
 #CalcContent thead tr th:nth-of-type(2), #CalcContent tbody tr td:nth-of-type(2){min-width: 130px;}
 /* Numbers: fixed-width digits so columns line up, right aligned */
 .Num{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;}
@@ -116,13 +116,6 @@ option{background-color: var(--Co3); color: var(--Co2);}
 		grid-template-columns: repeat(2, 1fr);
 		grid-template-rows: auto;
 	}
-	.AppGrid {
-		 display: grid;
-		grid-template-areas:
-			"App01 App02 App03";
-		grid-template-columns: 540px max-content 1fr;
-		grid-template-rows: 1fr;
-	}
 .Op1{border-radius: 0px 8px 0px 0px;	border-top: 2px solid var(--Co1);		border-right: 2px solid var(--Co1); padding: 4px;}
 .Op2{border-radius: 8px 0px 0px 0px;	border-top: 2px solid var(--Co1);		border-left: 2px solid var(--Co1); padding: 4px;}	
 .Op3{border-radius: 0px 0px 0px 8px;	border-bottom: 2px solid var(--Co1);	border-left: 2px solid var(--Co1); padding: 4px;}
@@ -139,14 +132,6 @@ option{background-color: var(--Co3); color: var(--Co2);}
 		"Gr-item5 Gr-item6"					;
 		grid-template-columns: repeat(2, 1fr);
 		grid-template-rows: auto;
-	}
-	.AppGrid {
-		display: grid;
-		grid-template-areas:
-		"App01 App03"
-		"App02 App02";
-		grid-template-columns: 540px auto;
-		grid-template-rows: repeat(2, auto);
 	}
 .Op1{border-radius: 0px 8px 0px 0px;	border-top: 2px solid var(--Co1);		border-right: 2px solid var(--Co1); padding: 4px;}
 .Op2{border-radius: 8px 0px 0px 0px;	border-top: 2px solid var(--Co1);		border-left: 2px solid var(--Co1); padding: 4px;}	
@@ -166,15 +151,6 @@ option{background-color: var(--Co3); color: var(--Co2);}
 		grid-template-columns: auto;
 		grid-template-rows: auto;
 	}
-	.AppGrid {
-    display: grid;
-    grid-template-areas:
-    "App01"
-	"App02"
-	"App03";
-    grid-template-columns: auto;
-    grid-template-rows: repeat(3, auto);
-	}
 .Op1{border-radius: 0px 0px 0px 0px; border-left: 2px solid var(--Co1);	border-right: 2px solid var(--Co1); padding: 4px;}
 .Op2{border-radius: 8px 8px 0px 0px; border-left: 2px solid var(--Co1);	border-right: 2px solid var(--Co1);	border-top: 2px solid var(--Co1); padding: 4px;}
 .Op3{border-radius: 0px 0px 0px 0px; border-left: 2px solid var(--Co1);	border-right: 2px solid var(--Co1); padding: 4px;}
@@ -186,7 +162,10 @@ option{background-color: var(--Co3); color: var(--Co2);}
 .Gr-item4{grid-area: Gr-item4; background-color: var(--Co5);}	/*Options*/
 .Gr-item5{grid-area: Gr-item5; background-color: var(--Co5);}	/*Options*/
 .Gr-item6{grid-area: Gr-item6; background-color: var(--Co5);}	/*Options*/
-.App01{grid-area:App01;}	.App02{grid-area:App02; display: none; padding-right: 10px;}	.App03{grid-area:App03; display: none;}
+/* Row 1: modules + total resources side by side (wraps on narrow screens). Row 2: everything else. */
+.AppGrid{display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 12px;}
+.App01{flex: 0 0 auto;}	.App02{flex: 0 0 auto; display: none;}	.App03{flex: 0 0 100%; display: none; margin-top: 6px;}
+.App03-row{display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px;}
 .Op3{
 	height: 100%;
 	display: grid;

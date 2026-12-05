@@ -50,8 +50,14 @@ $(document).ready(function() {
 	$('#SimpleSorterA').on('change', function(){ const selectedValue = $(this).val(); const allowedDataSorts = ['Alphabet', 'Input', 'Options', selectedValue]; const table = $('#DataContent'); table.find('thead th').each(function(index) { const dataSort = $(this).attr('data-sort'); if(allowedDataSorts.includes(dataSort)){ $(this).show(); table.find(`tbody tr td:nth-child(${index + 1})`).show(); } else { $(this).hide(); table.find(`tbody tr td:nth-child(${index + 1})`).hide(); }});});
 	$('#SortContainer').on('change', '.Sort', filterAndSortTable);
 	$('#SimpleModules').change(function(){const selectedOption = $(this).find(':selected'); const selectedValue = selectedOption.val(); const selectedClass = selectedOption.attr('class'); if (selectedValue) { Revealer(selectedValue, 'id', 'ModId'); $('#SimpleModules').prop('selectedIndex', 0);}});
-    $(document).on("click",".SwiBin",function(){$(this.parentElement.parentElement).fadeOut(500);this.parentElement.parentElement.children[4].children[0].value="0";});
-	$(document).on("click",".SwiClean",function(){this.parentElement.parentElement.children[4].children[0].value = "0";});
+    $(document).on("click",".SwiBin",function(){$(this.parentElement.parentElement).fadeOut(500);this.parentElement.parentElement.children[4].children[0].value="0"; AutoCalculate();});
+	$(document).on("click",".SwiClean",function(){this.parentElement.parentElement.children[4].children[0].value = "0"; AutoCalculate();});
+	// Auto-calculate: remember the setting between visits, recalc when a module quantity changes.
+	// "change" (not "input") fires on spinner clicks and when a typed value is committed (Enter / leaving the field),
+	// so the calculator doesn't rewrite the field mid-typing.
+	$('#AutoCalc').prop('checked', localStorage.getItem('AutoCalc') === '1');
+	$('#AutoCalc').on('change', function(){ localStorage.setItem('AutoCalc', this.checked ? '1' : '0'); AutoCalculate(); });
+	$('#DataContent').on('change', 'input[type=number]', AutoCalculate);
 	$(document).on("change", "#SolidMiners", () => ShipPreview(2, Number($("#SolidMiners").val())));
 	$(document).on("change", "#LiquidMiners", () => ShipPreview(3, Number($("#LiquidMiners").val())));
 });
@@ -136,6 +142,7 @@ function SelectOptions(TarArray, TarField, TarVal1, TarVal2, TarClassA, TarClass
     if (currentGroup !== null) {OptElements += `</optgroup>`;}
     $('#' + TarField).html(OptElements);
 }
+function AutoCalculate(){ if ($('#AutoCalc').is(':checked')) { CalculateModules(); } }
 function Revealer(Tar, Option1, Option2){
 	let Extra1 = "";
 	let Extra2 = "";
@@ -328,8 +335,6 @@ function CalculateModules(){
 								//adds resources for next tier of modules to be added
 								let InpR = "InputResource"+RQ; let InpV = "InputVolume"+RQ;
 								let InpRVal = ModuleItem[InpR]; InpVVal = ModuleItem[InpV] * multiplier;
-								var Temp = SwapResources.find(item => item.id === 18);
-								console.log(Temp.InVolume);
 								let InpTar = SwapResources.find(item => item.id === InpRVal);
 								if(InpTar){
 									InpTar.InVolume = InpTar.InVolume + InpVVal;
@@ -418,7 +423,7 @@ function ExportData() {
     });
     $(".Op2").find("input, select").each(function () {
         var fieldId = $(this).attr("id");
-        if (fieldId) {
+        if (fieldId && fieldId !== "AutoCalc") {
             if ($(this).is(":checkbox")) {
                 data[fieldId] = $(this).prop("checked");
             } else {
