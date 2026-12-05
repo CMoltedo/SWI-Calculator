@@ -1,5 +1,9 @@
 /* Globals */
 let calcManiSheet;	let current;
+// Format a number with thousands separators (e.g. 1234567 -> "1,234,567")
+function Fmt(n){ const v = Number(n); if (n === "" || n === null || n === undefined || isNaN(v)) { return n; } return v.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
+// Same as Fmt, but shows an explicit sign for non-zero values (e.g. "+1,200" / "-350")
+function FmtSigned(n){ const v = Number(n); return (v > 0 ? "+" : "") + Fmt(v); }
 $(document).ready(function() {
 	$('#SortContainer').on('change', '.Sort', SelectSort);
 	SelectOptions(Ships, 'SolidMiners', ' ', 'id', 'Solid', 'id', 0, 'Alphabet', 'Ascending', 'Solid Miner', 'Storage', 2);
@@ -169,7 +173,7 @@ function ShipPreview(TarStorage, TarValue){
 	if(TarStorage === 2){
 		Buffer += `<td class="Sol">Solid</td>`; TarTarget = "#PreSolid";
 	} else { Buffer += `<td class="Liq">Liquid</td>`; TarTarget = "#PreLiquid"; }
-	Buffer += `<td>${SwapArray.Name}</td><td>`+Iz[SwapArray.Size].Name+`</td><td>${SwapArray.Population}</td><td>${SwapArray.StorageVolume}</td><td>${SwapArray.Supply}</td><td>${SwapArray.SpNorm}</td><td><u class="C-H Highlight" title="Spool up time: ${SwapArray.Spool} seconds">${SwapArray.SpTrav}</u></td>`;
+	Buffer += `<td>${SwapArray.Name}</td><td>`+Iz[SwapArray.Size].Name+`</td><td class="Num">${Fmt(SwapArray.Population)}</td><td class="Num">${Fmt(SwapArray.StorageVolume)}</td><td class="Num">${Fmt(SwapArray.Supply)}</td><td class="Num">${Fmt(SwapArray.SpNorm)}</td><td class="Num"><u class="C-H Highlight" title="Spool up time: ${SwapArray.Spool} seconds">${Fmt(SwapArray.SpTrav)}</u></td>`;
 	$(TarTarget).empty();
 	$(TarTarget).append(Buffer);
 }
@@ -206,14 +210,17 @@ const Rfilt = Type;
 		let TotC = ""; let TempA = 0;
 		let I = 0;
 		let Rlabel = Rfilt[RT].Name;
-		TotC += `<tr class="rch" id="rch${RT}"><td></td><td>${Rlabel}</td><td></td><td></td></tr>`;
+		TotC += `<tr class="rch" id="rch${RT}"><td></td><td>${Rlabel}</td><td></td><td></td><td></td></tr>`;
 		let ResCalcArray = SwapResources.filter(Ritem => Ritem.Storage === 1 && Ritem.Type === Rfilt[RT].id);
 		ResCalcArray.forEach(Ritems => {
 			if (Ritems.InVolume !== 0 || Ritems.OutVolume !== 0) {
 				if(Ritems.id === 1){
 					TempA = "";
 				}
-				TotC += `<tr><td title="Tier ${Ritems.Tier}" class="rc${Ritems.Tier}"></td><td>${Ritems.Name}</td><td>${Ritems.InVolume}</td><td>${Ritems.OutVolume}</td></tr>`;
+				// InVolume is stored as a negative (consumption), so the difference is Output + Input
+				let Diff = Number(Ritems.OutVolume) + Number(Ritems.InVolume);
+				let DiffClass = Diff < 0 ? "Num NumNeg" : "Num";
+				TotC += `<tr><td title="Tier ${Ritems.Tier}" class="rc${Ritems.Tier}"></td><td>${Ritems.Name}</td><td class="Num">${Fmt(Ritems.InVolume)}</td><td class="Num">${Fmt(Ritems.OutVolume)}</td><td class="${DiffClass}">${FmtSigned(Diff)}</td></tr>`;
 				I++;
 			}
 		});
@@ -230,20 +237,20 @@ let ResourceSArray = SwapResources.filter(item => item.Storage === 2);
 	ResourceSArray.forEach(ResA => {
 		let RawConvert = ResA.InVolume;
 		let StoreSConvert = ResA.InVolume * ResA.StorageVolume;
-		RawBuffer += `<tr><td>${ResA.Name}</td><td>${RawConvert}</td><td>${StoreSConvert}<td></td><td></td></tr>`;
+		RawBuffer += `<tr><td>${ResA.Name}</td><td class="Num">${Fmt(RawConvert)}</td><td class="Num">${Fmt(StoreSConvert)}</td><td></td></tr>`;
 		RawS = Math.ceil(RawS + RawConvert);
 		StoreS = Math.ceil(StoreS + StoreSConvert);
 	});
-	RawBuffer += `<tr><td><b>Total Solid</b></td><td>${RawS}</td><<td>${StoreS}</td><td>${Sstorage}</td></tr>`;
+	RawBuffer += `<tr><td><b>Total Solid</b></td><td class="Num">${Fmt(RawS)}</td><td class="Num">${Fmt(StoreS)}</td><td class="Num">${Fmt(Sstorage)}</td></tr>`;
 	let ResourceLArray = SwapResources.filter(item => item.Storage === 3);
 	ResourceLArray.forEach(ResB => {
 		let RawsConvert = ResB.InVolume;
 		let StoreLConvert = ResB.InVolume * ResB.StorageVolume;
-		RawBuffer += `<tr><td>${ResB.Name}</td><td>${RawsConvert}</td><td>${StoreLConvert}</td><td></td></tr>`;
+		RawBuffer += `<tr><td>${ResB.Name}</td><td class="Num">${Fmt(RawsConvert)}</td><td class="Num">${Fmt(StoreLConvert)}</td><td></td></tr>`;
 		RawL = Math.ceil(RawL + RawsConvert);
 		StoreL = Math.ceil(StoreL + StoreLConvert);
 	});
-	RawBuffer += `<tr><td><b>Total Liquid</b></td><td>${RawL}</td><td>${StoreL}</td><td>${Lstorage}</td></tr>`;
+	RawBuffer += `<tr><td><b>Total Liquid</b></td><td class="Num">${Fmt(RawL)}</td><td class="Num">${Fmt(StoreL)}</td><td class="Num">${Fmt(Lstorage)}</td></tr>`;
 	$(TarA).remove();
 	$(TarB).append(RawBuffer);
 	$(TarC).slideDown(350);
@@ -251,7 +258,7 @@ let ResourceSArray = SwapResources.filter(item => item.Storage === 2);
 function ConstrResource(TarA, TarB, TarC){
 let ConsBuffer = "";  const ConstrResources = SwapResources.filter((resource) => resource.ConstrVolume !== 0);
 ConstrResources.forEach(Constrfilter => {
-	ConsBuffer += `<tr id="ConsId${Constrfilter.id}" data-type="${Constrfilter.Type}" data-tier="${Constrfilter.Tier}" data-Style="${Constrfilter.Style}"><td>${Constrfilter.Name}</td><td style="display: none;" >${Constrfilter.Tier}</td><td style="display: none;">${Constrfilter.Type}</td><td style="display: none;" >${Constrfilter.Style}</td><td>${Constrfilter.ConstrVolume}</td></tr>`;
+	ConsBuffer += `<tr id="ConsId${Constrfilter.id}" data-type="${Constrfilter.Type}" data-tier="${Constrfilter.Tier}" data-Style="${Constrfilter.Style}"><td>${Constrfilter.Name}</td><td style="display: none;" >${Constrfilter.Tier}</td><td style="display: none;">${Constrfilter.Type}</td><td style="display: none;" >${Constrfilter.Style}</td><td class="Num">${Fmt(Constrfilter.ConstrVolume)}</td></tr>`;
 });
 $(TarA).remove();
 $(TarB).append(ConsBuffer);
@@ -273,14 +280,14 @@ function CalculateModules(){
 	function CalcPop(TarA, TarB, TarC){	let MathFood = 0; let MathMed = 0; let BufFood = []; let BufMed = []; let PopBuffer = ""; BufFood.length = 0;	BufMed.length = 0;
 	if(GenPop !== 0){ BufFood = SwapResources.find(resource => resource.id === 18); MathFood = -Math.ceil(BufFood.InVolume+(GenPop * 2.25));
 		BufFood.InVolume = MathFood; BufMed = SwapResources.find(resource => resource.id === 22); MathMed = -Math.ceil(BufMed.InVolume+(GenPop * 1.35));
-		BufMed.InVolume = MathMed; PopBuffer += `<tr><td>Generic housing</td><td>${GenPop}</td></tr>`;
+		BufMed.InVolume = MathMed; PopBuffer += `<tr><td>Generic housing</td><td class="Num">${Fmt(GenPop)}</td></tr>`;
 	}
 	if(SithPop !== 0){ let BufVat = SwapResources.find(resource => resource.id === 42);
 		let MathVat = -Math.ceil(BufVat.InVolume + (SithPop * 1.65)); BufVat.InVolume = MathVat;
-		PopBuffer += `<tr><td>Sith housing</td><td>${SithPop}</td></tr>`;
+		PopBuffer += `<tr><td>Sith housing</td><td class="Num">${Fmt(SithPop)}</td></tr>`;
 	}
-	if(SithPop !== 0 || GenPop !== 0){ SubRoutine(0); PopBuffer += `<tr><td>Total housing</td><td>${TotPop}</td></tr>`; }
-	PopBuffer += `<tr><td>Population needed</td><td>${NegPop}</td></tr>`;
+	if(SithPop !== 0 || GenPop !== 0){ SubRoutine(0); PopBuffer += `<tr><td>Total housing</td><td class="Num">${Fmt(TotPop)}</td></tr>`; }
+	PopBuffer += `<tr><td>Population needed</td><td class="Num">${Fmt(NegPop)}</td></tr>`;
 	$(TarA).remove();
 	$(TarB).append(PopBuffer);
 	$(TarC).slideDown(350);
@@ -551,7 +558,7 @@ function SpreadSheet(){
 	Buffer += `<th>Module</th></tr></thead><tbody><tr><td></td><td>Total</td>`;
 	SwapResources.forEach(AResB => {
 		if(c2 % 2 === 0) { E2 = " caSto"+AResB.Storage; } else { E2 = " cbSto"+AResB.Storage;}
-		Buffer += `<td class="Tyn${AResB.Type} Stn${AResB.Style} Tin${AResB.Tier} Sto${AResB.Storage}${E2}" id="SprdTop${AResB.id}">0</td>`;
+		Buffer += `<td class="Tyn${AResB.Type} Stn${AResB.Style} Tin${AResB.Tier} Sto${AResB.Storage}${E2} Num" id="SprdTop${AResB.id}">0</td>`;
 		c2++;
 	});	
 	Buffer += `</tr>`;
@@ -563,7 +570,7 @@ function SpreadSheet(){
 			if(AResC.id === moduleA.InputResource1 || AResC.id === moduleA.InputResource2 || AResC.id === moduleA.InputResource3 || AResC.id === moduleA.InputResource4 || AResC.id === moduleA.InputResource5 || AResC.id === moduleA.OutputResource1 || AResC.id === moduleA.OutputResource2){
 				Temp = "0";
 			}
-				Buffer += `<td class="Tyn${AResC.Type} Stn${AResC.Style} Tin${AResC.Tier} Sto${AResC.Storage}" id="Mod${moduleA.id}Res${AResC.id}">${Temp}</td>`;
+				Buffer += `<td class="Tyn${AResC.Type} Stn${AResC.Style} Tin${AResC.Tier} Sto${AResC.Storage} Num" id="Mod${moduleA.id}Res${AResC.id}">${Temp}</td>`;
 		});
 		Buffer += `<td>${moduleA.Name}</td></tr>`;
 		Z++;	
@@ -571,7 +578,7 @@ function SpreadSheet(){
 	Buffer += `<tr><td></td><td>Total</td>`;
 	SwapResources.forEach(AResD => {
 		if(c3 % 2 === 0) { E3 = " caSto"+AResD.Storage; } else { E3 = " cbSto"+AResD.Storage;}
-		Buffer += `<td class="Tyn${AResD.Type} Stn${AResD.Style} Tin${AResD.Tier} Sto${AResD.Storage}${E3}" id="SprdBot${AResD.id}">0</td>`;
+		Buffer += `<td class="Tyn${AResD.Type} Stn${AResD.Style} Tin${AResD.Tier} Sto${AResD.Storage}${E3} Num" id="SprdBot${AResD.id}">0</td>`;
 		c3++;
 	});
 	Buffer += `</tr><tr><td>Module</td><td>Input</td>`;
@@ -622,7 +629,7 @@ function update(){
 					inpv = "InputVolume"+MT;	outpv = "OutputVolume"+MT;
 					numa = Math.ceil(ResCalcArray[inpv] * multiplier);
 					UpdateResa = SwapResources.find(Raitem => Raitem.id === ResCalcArray[inp]);
-					$('#Mod'+Target+'Res'+ResCalcArray[inp]).html(numa);
+					$('#Mod'+Target+'Res'+ResCalcArray[inp]).html(Fmt(numa));
 					$('#Mod'+Target+'Res'+ResCalcArray[inp]).css({'color': '#ff7a7a', 'font-weight': 'bold'});
 					if(UpdateResa){
 						UpdateResa.InVolume = UpdateResa.InVolume + numa;
@@ -641,7 +648,7 @@ function update(){
 					if(UpdateResb){
 						UpdateResb.OutVolume = UpdateResb.OutVolume + numb;
 					} else {}
-					$('#Mod'+Target+'Res'+ResCalcArray[outp]).html(numb);
+					$('#Mod'+Target+'Res'+ResCalcArray[outp]).html(Fmt(numb));
 					$('#Mod'+Target+'Res'+ResCalcArray[outp]).css({'color': '#4caf50', 'font-weight': 'bold'});
 				}
 			}
@@ -660,8 +667,8 @@ function update(){
 				$('#SprdTop'+AResA.id).css({'color': 'var(--Tx1)', 'font-weight': 'bold'});
 				$('#SprdBot'+AResA.id).css({'color': 'var(--Tx1)', 'font-weight': 'bold'});
 			}
-			$('#SprdTop'+AResA.id).html(x);
-			$('#SprdBot'+AResA.id).html(x);
+			$('#SprdTop'+AResA.id).html(Fmt(x));
+			$('#SprdBot'+AResA.id).html(Fmt(x));
 		});
 	}
 

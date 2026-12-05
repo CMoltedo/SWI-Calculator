@@ -74,11 +74,15 @@ a{color: var(--Li1);} a:visited{color: }
 #DataContent thead tr th{border-bottom: 2px solid var(--Co1);}
 #DataContent thead tr th:nth-last-of-type(2), #DataContent tbody tr td:nth-last-of-type(2){width: 70px;}
 #DataContent thead tr th:nth-last-of-type(1), #DataContent tbody tr td:nth-last-of-type(1){width: 60px;}
-#CalcContent thead tr th, #CalcContent tbody tr td{text-align: left; padding-right: 1px;}
-#CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;}
-#CalcContent thead tr th:nth-of-type(4), #CalcContent tbody tr td:nth-of-type(4){min-width: 100px;}
-#CalcContent thead tr th:nth-of-type(3), #CalcContent tbody tr td:nth-of-type(3){min-width: 100px;}
-#CalcContent thead tr th:nth-of-type(2), #CalcContent tbody tr td:nth-of-type(2){min-width: 150px;}
+#CalcContent thead tr th, #CalcContent tbody tr td, #CalcContenta thead tr th, #CalcContenta tbody tr td{text-align: left; padding-right: 1px;}
+#CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type, #CalcContenta thead tr th:first-of-type, #CalcContenta tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;}
+#CalcContent thead tr th:nth-of-type(n+3), #CalcContent tbody tr td:nth-of-type(n+3), #CalcContenta thead tr th:nth-of-type(n+3), #CalcContenta tbody tr td:nth-of-type(n+3){min-width: 85px; padding-left: 6px; text-align: right;}
+#CalcContent thead tr th:nth-of-type(2), #CalcContent tbody tr td:nth-of-type(2), #CalcContenta thead tr th:nth-of-type(2), #CalcContenta tbody tr td:nth-of-type(2){min-width: 130px;}
+/* Numbers: fixed-width digits so columns line up, right aligned */
+.Num{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;}
+input[type="number"]{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums;}
+.ExMenu div table tbody tr td.Num, .ShMenu table tbody tr td.Num, #SpreadContainer table tbody tr td.Num, .dropdown-menua div table tbody tr td.Num{text-align: right;}
+.light-mode .NumNeg{color: #c62828;} .dark-mode .NumNeg{color: #ff7a7a;}
 
 /* Inputs */
 input[type="checkbox"]{appearance: none; -webkit-appearance: none; width: 20px; height: 20px; background-color: var(--Co4); border: 2px solid #c0c0c0; border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease;}
@@ -122,7 +126,7 @@ option{background-color: var(--Co3); color: var(--Co2);}
 .Highlight{color: var(--Co1);}
 .Warnlight{color: #8e3838;}
 .F22{font-size: 22px;} .F16{font-size: 16px;} .InBl{display: inline-block;} .In{display: inline;} .w200{width: 200px;}
-.w100{width: 100px;} .mw375{max-width: 375px;} .mw320{max-width: 320px; width: 320px;} .mw400{max-width: 400px; width: 400px;} .h34{height: 34px!important;} .h40{height: 40px;} .h100{height: 100px!important;} .h100i{height: 100%;}
+.w100{width: 100px;} .mw375{max-width: 375px;} .mw450{max-width: 450px;} .mw320{max-width: 320px; width: 320px;} .mw400{max-width: 400px; width: 400px;} .h34{height: 34px!important;} .h40{height: 40px;} .h100{height: 100px!important;} .h100i{height: 100%;}
 .C-H{cursor: help;} .OptSpan{width: 22px; height: 22px; cursor: pointer;}
 .f-s20{font-size: 20px!important;} .mt-5{margin-top: 5px;} .z99{z-index: 99;}
 
@@ -186,7 +190,7 @@ th.Stn4::after {content: url('Sith.png');}
 		 display: grid;
 		grid-template-areas:
 			"App01 App02 App03";
-		grid-template-columns: 540px 390px 1fr;
+		grid-template-columns: 540px 460px 1fr;
 		grid-template-rows: 1fr;
 	}
 .Op1{border-radius: 0px 8px 0px 0px;	border-top: 2px solid var(--Co1);		border-right: 2px solid var(--Co1); padding: 4px;}

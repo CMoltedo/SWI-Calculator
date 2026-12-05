@@ -138,13 +138,13 @@
 							</div>
 						</div>
 						<div class="App02">
-							<div id="CalcContainer" class="ExMenu DisNonC mw375">
+							<div id="CalcContainer" class="ExMenu DisNonC mw450">
 								<div><b class="Highlight">Total resources</b></div>
 								<div>
 									<table id="CalcContent" class="DataContent">
 										<thead>
 											<tr>
-												<th></th><th>Resource</th><th><u class="Highlight">Input</u></th><th data-sort="Input"><u class="Highlight">Output</u></th>
+												<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
 											</tr>
 										</thead>
 										<tbody>	
@@ -205,14 +205,14 @@
 				<div class="In">
 					<div class="dropdown In">
 					<button class="Drop-But dropdown-button">Details</button>
-					<div class="dropdown-menua mw400" id="SColumn">
-						<div id="CalcContainera" class="ExMenu DisNonC mw375 mw400">
+					<div class="dropdown-menua mw450" id="SColumn">
+						<div id="CalcContainera" class="ExMenu DisNonC mw450">
 								<div class="inb"><b class="Highlight">Total resources</b></div>
 								<div class="inb">
 									<table id="CalcContenta" class="DataContent">
 										<thead>
 											<tr>
-												<th></th><th>Resource</th><th><u class="Highlight">Input</u></th><th data-sort="Input"><u class="Highlight">Output</u></th>
+												<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
 											</tr>
 										</thead>
 										<tbody>	
@@ -286,7 +286,7 @@
     <div class="Gr-item3">
 		<div class="Op2 h100i">
 			<div Class="OpCon"><div class="C-H" title="Select this style module, and if its not arround grab any other.">Module preference: </div><div><select class="h40 w100" id="StylePref"></select></div></div>
-			<div Class="OpCon"><div class="C-H" title="Can I downscale your own input if calculations suggest you need less?">Downscaling allowed: </div><div><select class="h40 w100" id="ScalePref"><option value="0" selected>No keep it</option><option value="1">Downscale</option></select></div></div>
+			<div Class="OpCon"><div class="C-H" title="Can I downscale your own input if calculations suggest you need less?">Downscaling allowed: </div><div><select class="h40 w100" id="ScalePref"><option value="0">No keep it</option><option value="1" selected>Downscale</option></select></div></div>
 			<div Class="OpCon"><div class="C-H" title="Every sector has a % of sunlight. Usually between (0-400%)">Sunlight (%): </div><div><input id="SunPref" class="h34 w100" type="number" value="100"></div></div>
 			<div Class="OpCon"><div class="C-H" title="This will give you lower modulese, because it assumes each module runs on peak Efficiency. If you select this and do not meet population requirements... your station will be inefficient.">Adjust for max Efficiency?</div><div><select id="CalcEffPref" class="h40 w100"><option value="0">No</option><option value="1">Yes</option></select></div></div>
 			<div Class="OpCon"><div class="C-H" title="Partially implemented">[Experimental] Mining Ships</div><div><select class="h40 w100" id="MiningOpt"><option value="0">No</option><option value="1">Yes</option></select></div></div>
