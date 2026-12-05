@@ -6,11 +6,11 @@
 	<script src="jquery-3.7.1.min.js"></script>
 	<script src="jquery-ui.min.js"></script>
 	<script src="lz-string.min.js"></script>
-	<script type="text/javascript" src="Calc-Scripts.js?v2.0107" defer></script>
+	<script type="text/javascript" src="Calc-Scripts.js?v2.0109" defer></script>
 	<script type="text/javascript" src="Basic-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Ship-Scripts.js?v2.0100" defer></script>
-	<script type="text/javascript" src="Array-DB.js?v2.0008"></script>
-	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0106">
+	<script type="text/javascript" src="Array-DB.js?v2.0009"></script>
+	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0109">
     <title>SWI - Station calculator V2.01</title>
 </head>
 <body>
@@ -62,7 +62,7 @@
 					</div>
 				</div>
 			</div>
-			<!-- Section 2: storage modules | raw resources -->
+			<!-- Section 2: storage modules | storage resources -->
 			<div class="AppGrid AppSection">
 				<div class="App01">
 					<div class="InBl"><select id="StorageModules" class="SRD ModuleSelect w200 h40"></select></div>
@@ -78,12 +78,12 @@
 				</div>
 				<div class="App02">
 					<div id="RawContainer" class="ExMenu DisNonC ResBox">
-						<div><b class="Highlight">Raw Resources</b></div>
+						<div><b class="Highlight">Storage resources</b></div>
 						<div>
 							<table id="RawContent" class="DataContent ResTable">
 								<thead>
 									<tr>
-										<th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num"><u class="Highlight">Storage Req</u></th><th class="Num"><u class="Highlight">Storage Tot</u></th>
+										<th>Resource</th><th class="Num C-H" title="Units moving per hour. Solid/liquid: raw input. Container goods: input + output."><u class="Highlight">Units/hr</u></th><th class="Num C-H" title="Units/hr &times; the resource&#39;s unit volume."><u class="Highlight">Storage Req</u></th><th class="Num C-H" title="Capacity of the selected storage modules (subtotal rows)."><u class="Highlight">Storage Tot</u></th>
 									</tr>
 								</thead>
 								<tbody>

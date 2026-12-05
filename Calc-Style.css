@@ -43,6 +43,7 @@ a{color: var(--Li1);} a:visited{color: }
 .ResTable thead tr th.Num, .ResTable tbody tr td.Num{width: 105px; min-width: 105px; padding-left: 6px; text-align: right;}
 #CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;} /* tier colour marker */
 .ResTable tr.EmptyRow td{font-style: italic; opacity: 0.7; padding: 4px 6px; text-align: left;}
+.ResTable tr.SubTotal td{border-top: 1px solid var(--Co1); padding-bottom: 6px;}
 /* Numbers: fixed-width digits so columns line up, right aligned */
 .Num{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;}
 input[type="number"]{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums;}

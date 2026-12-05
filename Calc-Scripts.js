@@ -231,26 +231,30 @@ const Rfilt = Type;
 	if ($(TarA).children('tr').length === 0) { $(TarA).append(`<tr class="EmptyRow"><td colspan="5">No resources yet. Add modules and calculate.</td></tr>`); }
 	$(TarC).slideDown(350);
 }
-function RawResource(TarA, TarB, TarC){
-let RawBuffer = "";	let RawS = 0;	let RawL = 0; let StoreLConvert; let StoreSConvert; let StoreS = 0; let StoreL = 0; let Sstorage = 0;	let Lstorage = 0;	let Cstorage = 0;
-let ResourceSArray = SwapResources.filter(item => item.Storage === 2);
-	ResourceSArray.forEach(ResA => {
-		let RawConvert = ResA.InVolume;
-		let StoreSConvert = ResA.InVolume * ResA.StorageVolume;
-		RawBuffer += `<tr><td>${ResA.Name}</td><td class="Num">${Fmt(RawConvert)}</td><td class="Num">${Fmt(StoreSConvert)}</td><td></td></tr>`;
-		RawS = Math.ceil(RawS + RawConvert);
-		StoreS = Math.ceil(StoreS + StoreSConvert);
+// Storage resources box: Solid, Liquid, then Container goods, each group ending in a subtotal row.
+// Display only: reads SwapResources (already fully calculated), never changes it.
+//   Units/hr     raw (solid/liquid): hourly input. Container goods: hourly input + output (both need room).
+//   Storage Req  Units/hr x the resource's unit volume.
+//   Storage Tot  capacity of the selected storage modules of that kind (summed in CalculateModules).
+// Only resources with something moving through them are listed; subtotal rows always show.
+function RawResource(TarA, TarB, TarC, Sstorage, Lstorage, Cstorage){
+	const Groups = [
+		{ storage: 2, label: 'Total Solid',     capacity: Sstorage, units: r => Math.abs(r.InVolume) },
+		{ storage: 3, label: 'Total Liquid',    capacity: Lstorage, units: r => Math.abs(r.InVolume) },
+		{ storage: 1, label: 'Total Container', capacity: Cstorage, units: r => Math.abs(r.InVolume) + Math.abs(r.OutVolume) }
+	];
+	let RawBuffer = "";
+	Groups.forEach(G => {
+		let SumUnits = 0; let SumReq = 0;
+		SwapResources.filter(r => r.Storage === G.storage).forEach(r => {
+			const Units = G.units(r);
+			if (!Units) { return; } // nothing moving: leave it out
+			const Req = Math.ceil(Units * (Number(r.StorageVolume) || 0)); // a few resources have no unit volume set
+			RawBuffer += `<tr><td>${r.Name}</td><td class="Num">${Fmt(Units)}</td><td class="Num">${Fmt(Req)}</td><td></td></tr>`;
+			SumUnits += Units; SumReq += Req;
+		});
+		RawBuffer += `<tr class="SubTotal"><td><b>${G.label}</b></td><td class="Num">${Fmt(Math.ceil(SumUnits))}</td><td class="Num">${Fmt(SumReq)}</td><td class="Num">${Fmt(G.capacity)}</td></tr>`;
 	});
-	RawBuffer += `<tr><td><b>Total Solid</b></td><td class="Num">${Fmt(RawS)}</td><td class="Num">${Fmt(StoreS)}</td><td class="Num">${Fmt(Sstorage)}</td></tr>`;
-	let ResourceLArray = SwapResources.filter(item => item.Storage === 3);
-	ResourceLArray.forEach(ResB => {
-		let RawsConvert = ResB.InVolume;
-		let StoreLConvert = ResB.InVolume * ResB.StorageVolume;
-		RawBuffer += `<tr><td>${ResB.Name}</td><td class="Num">${Fmt(RawsConvert)}</td><td class="Num">${Fmt(StoreLConvert)}</td><td></td></tr>`;
-		RawL = Math.ceil(RawL + RawsConvert);
-		StoreL = Math.ceil(StoreL + StoreLConvert);
-	});
-	RawBuffer += `<tr><td><b>Total Liquid</b></td><td class="Num">${Fmt(RawL)}</td><td class="Num">${Fmt(StoreL)}</td><td class="Num">${Fmt(Lstorage)}</td></tr>`;
 	$(TarA).remove();
 	$(TarB).append(RawBuffer);
 	$(TarC).slideDown(350);
@@ -408,7 +412,7 @@ function CalculateModules(){
 	SubRoutine(1);
 	CalcPop('#PopulationContent tbody tr', '#PopulationContent tbody', '#PopulationContainer div');
 	NormalResources('#CalcContent tbody', '#rch', '#CalcContainer div');
-	RawResource('#RawContent tbody tr', '#RawContent tbody', '#RawContainer div');
+	RawResource('#RawContent tbody tr', '#RawContent tbody', '#RawContainer div', Sstorage, Lstorage, Cstorage);
 	ConstrResource('#ConstructionContent tbody tr', '#ConstructionContent tbody','#ConstructionContainer div');
 	SwapResources = JSON.parse(JSON.stringify(resources));
 }
