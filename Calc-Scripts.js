@@ -66,6 +66,9 @@ $(document).ready(function() {
 	$(ModuleTables).on('change', 'input[type=number]', AutoCalculate);
 	$(document).on("change", "#SolidMiners", () => ShipPreview(2, Number($("#SolidMiners").val())));
 	$(document).on("change", "#LiquidMiners", () => ShipPreview(3, Number($("#LiquidMiners").val())));
+	// Show the result boxes (in their empty state) straight away instead of waiting for the first Calculate.
+	// Animations are switched off for this one call so the page doesn't slide/fade in on load.
+	$.fx.off = true; CalculateModules(); $.fx.off = false;
 });
 // Sort Selection
 function SelectSort(){ 
