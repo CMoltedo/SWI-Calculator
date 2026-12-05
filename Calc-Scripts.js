@@ -4,11 +4,20 @@ let calcManiSheet;	const current = 1; // module inputs are named Input_M1_<id>
 function Fmt(n){ const v = Number(n); if (n === "" || n === null || n === undefined || isNaN(v)) { return n; } return v.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
 // Same as Fmt, but shows an explicit sign for non-zero values (e.g. "+1,200" / "-350")
 function FmtSigned(n){ const v = Number(n); return (v > 0 ? "+" : "") + Fmt(v); }
+// Module sections: each module is listed in exactly one section, chosen by its Type (5 = Storage, 6 = Habitat).
+// This only changes where a module is displayed. Inputs keep their ids (Input_M1_<id>) and classes,
+// so the calculation and export codes don't care which section a module lives in.
+const ModuleSections = [
+	{ select: 'ProductionModules', table: '#ProductionContent', placeholder: 'Select Module',         match: m => m.Type !== 5 && m.Type !== 6 },
+	{ select: 'StorageModules',    table: '#StorageContent',    placeholder: 'Select Storage Module', match: m => m.Type === 5 },
+	{ select: 'HabitatModules',    table: '#HabitatContent',    placeholder: 'Select Habitat Module', match: m => m.Type === 6 }
+];
+const ModuleTables = ModuleSections.map(sec => sec.table).join(', ');
 $(document).ready(function() {
 	$('#SortContainer').on('change', '.Sort', SelectSort);
 	SelectOptions(Ships, 'SolidMiners', ' ', 'id', 'Solid', 'id', 0, 'Alphabet', 'Ascending', 'Solid Miner', 'Storage', 2);
 	SelectOptions(Ships, 'LiquidMiners', ' ', 'id', 'Liquid', 'id', 0, 'Alphabet', 'Ascending', 'Gas Miner', 'Storage', 3);
-	SelectOptions(Modules, 'SimpleModules', ' ', 'id', 'ModId', 'id', 1, 'Type', 'Ascending', 'Select Module', '', '');
+	SelectSort(); // fills the three module dropdowns
 	SelectOptions(Style, 'StylePref', ' ', 'id', 'Pref', 'id', 0, 'Alphabet', 'Ascending', '', '', '');
 	SelectOptions(Jumps, 'IceJumps', ' ', 'id', 'Ij', 'id', 0, 'Alphabet', 'Ascending', 'Ice', '', '');
 	SelectOptions(Jumps, 'OreJumps', ' ', 'id', 'Oj', 'id', 0, 'Alphabet', 'Ascending', 'Ore', '', '');
@@ -23,14 +32,9 @@ $(document).ready(function() {
 	function filterAndSortTable(){
 		var FuncSortA = $('#SimpleSorterA').val(); var FuncSortIndex = FuncMapping[FuncSortA];
 		var sortOrderRaw = $('#SimpleSorterB').val(); var sortOrder = (sortOrderRaw.toLowerCase() === "ascending") ? "asc" : "desc";
-		var selectedModule = $('#SimpleModules').val(); var $FuncTar = $('#DataContent tbody');
-		var $Funcrows  = $FuncTar.children('tr'); var $filteredRows = $Funcrows;
-		if (selectedModule && selectedModule !== "Select Module") {
-			$filteredRows = $Funcrows.filter(function() {
-			return $(this).find('td').first().text().trim() === selectedModule;
-			});
-		}
-		var sortedRows = $filteredRows.toArray().sort(function(a, b) {
+		$(ModuleTables).children('tbody').each(function(){
+		var $FuncTar = $(this);
+		var sortedRows = $FuncTar.children('tr').toArray().sort(function(a, b) {
 		var $cellA = $(a).find('td').eq(FuncSortIndex); var $cellB = $(b).find('td').eq(FuncSortIndex);
 		var valA = $cellA.text().trim(); var valB = $cellB.text().trim();
 		if ($.isNumeric(valA) && $.isNumeric(valB)) {
@@ -44,12 +48,14 @@ $(document).ready(function() {
 		}
 		});
 	$FuncTar.empty().append(sortedRows);
+		});
 	}
 	Generate();
 	$(document).on("change", "#MiningOpt", function(){ let xm = $('#MiningOpt').val(); if (xm === "1") { ShipDisclaimer(); Revealer('', 'id', 'ShipContainer', '1'); } else { Revealer('', 'id', 'ShipContainer'); }});
-	$('#SimpleSorterA').on('change', function(){ const selectedValue = $(this).val(); const allowedDataSorts = ['Alphabet', 'Input', 'Options', selectedValue]; const table = $('#DataContent'); table.find('thead th').each(function(index) { const dataSort = $(this).attr('data-sort'); if(allowedDataSorts.includes(dataSort)){ $(this).show(); table.find(`tbody tr td:nth-child(${index + 1})`).show(); } else { $(this).hide(); table.find(`tbody tr td:nth-child(${index + 1})`).hide(); }});});
+	$('#SimpleSorterA').on('change', function(){ const selectedValue = $(this).val(); const allowedDataSorts = ['Alphabet', 'Input', 'Options', selectedValue]; $(ModuleTables).each(function(){ const table = $(this); table.find('thead th').each(function(index) { const dataSort = $(this).attr('data-sort'); if(allowedDataSorts.includes(dataSort)){ $(this).show(); table.find(`tbody tr td:nth-child(${index + 1})`).show(); } else { $(this).hide(); table.find(`tbody tr td:nth-child(${index + 1})`).hide(); }});});});
 	$('#SortContainer').on('change', '.Sort', filterAndSortTable);
-	$('#SimpleModules').change(function(){const selectedOption = $(this).find(':selected'); const selectedValue = selectedOption.val(); const selectedClass = selectedOption.attr('class'); if (selectedValue) { Revealer(selectedValue, 'id', 'ModId'); $('#SimpleModules').prop('selectedIndex', 0);}});
+	// Picking a module in any section's dropdown shows its row (or hides it and zeroes it if already shown)
+	$('.ModuleSelect').on('change', function(){ const selectedValue = $(this).val(); if (selectedValue) { Revealer(selectedValue, 'id', 'ModId'); $(this).prop('selectedIndex', 0); AutoCalculate(); }});
     $(document).on("click",".SwiBin",function(){$(this.parentElement.parentElement).fadeOut(500);this.parentElement.parentElement.children[4].children[0].value="0"; AutoCalculate();});
 	$(document).on("click",".SwiClean",function(){this.parentElement.parentElement.children[4].children[0].value = "0"; AutoCalculate();});
 	// Auto-calculate: remember the setting between visits, recalc when a module quantity changes.
@@ -57,7 +63,7 @@ $(document).ready(function() {
 	// so the calculator doesn't rewrite the field mid-typing.
 	$('#AutoCalc').prop('checked', localStorage.getItem('AutoCalc') === '1');
 	$('#AutoCalc').on('change', function(){ localStorage.setItem('AutoCalc', this.checked ? '1' : '0'); AutoCalculate(); });
-	$('#DataContent').on('change', 'input[type=number]', AutoCalculate);
+	$(ModuleTables).on('change', 'input[type=number]', AutoCalculate);
 	$(document).on("change", "#SolidMiners", () => ShipPreview(2, Number($("#SolidMiners").val())));
 	$(document).on("change", "#LiquidMiners", () => ShipPreview(3, Number($("#LiquidMiners").val())));
 });
@@ -65,11 +71,10 @@ $(document).ready(function() {
 function SelectSort(){ 
 	var SimpleSorterA = $('#SimpleSorterA').val();
 	var SimpleSorterB = $('#SimpleSorterB').val();
-	if(SimpleSorterA != 'Name'){
-		SelectOptions(Modules, 'SimpleModules', ' ', 'id', 'ModId', 'id', 1, SimpleSorterA, SimpleSorterB, 'Select Module', '', '');
-	} else {
-		SelectOptions(Modules, 'SimpleModules', ' ', 'id', 'ModId', 'id', 0, SimpleSorterA, SimpleSorterB, 'Select Module', '', '');
-	}
+	var GroupBy = (SimpleSorterA != 'Name') ? 1 : 0; // group options under headings unless sorting alphabetically
+	ModuleSections.forEach(sec => {
+		SelectOptions(Modules.filter(sec.match), sec.select, ' ', 'id', 'ModId', 'id', GroupBy, SimpleSorterA, SimpleSorterB, sec.placeholder, '', '');
+	});
 }// Generate Select Menu's
 function SelectOptions(TarArray, TarField, TarVal1, TarVal2, TarClassA, TarClassB, TarCatahead, TarSort, TarSId, TarExtra, TarFilta, TarFiltb) {
     let TempArray = [...TarArray];
@@ -106,7 +111,7 @@ function SelectOptions(TarArray, TarField, TarVal1, TarVal2, TarClassA, TarClass
 			} else { FuncVal = ` value="${TarVal1}"`; }
 		}
 		if(TarClassA.length !== 0){
-			if(TarField === 'SimpleModules'){
+			if(TarClassA === 'ModId'){ // module dropdowns: tint options by faction
 				let G3label = G3[item.Style-1]?.Name || "Unknown Style";
 				if(item.Style.length != 0){
 						FuncClass = ` class="${TarClassA}${item[TarClassB]} O-${G3label}"`;
@@ -182,7 +187,7 @@ let G1label;
 		const G3 = Lookup["Style"];
 		const G3label = G3[value.Style-1]?.Name || "Unknown Style";
 		let FuncAddrow = `<tr title	="${value.Title}" id="ModId${value.id}" data-type="${value.Type}" data-tier="${value.Tier}" data-Style="${value.Style}" style="display: none;"><td>${value.Name}</td><td style="display: none;">`+G2label+`</td><td>`+G1label+`</td><td style="display: none;">`+G3label+`</td><td><input class="z${value.id} ModId${value.id} Inp-Style-${value.Style} Inp-Tier-${value.Tier} Inp-Type-${value.Type}" id="Input_M1_${value.id}" type="number" value="0"></td><td><span class="SwiClean OptSpan" title="Set value to 0">🧹</span><span class="SwiBin OptSpan" title="Set value to 0 and remove">🗑️</span></td></tr>`;		
-		$('#DataContent tbody').append(FuncAddrow);
+		$(ModuleSections.find(sec => sec.match(value)).table + ' tbody').append(FuncAddrow);
 	});
 }
 function Resources(){
@@ -262,10 +267,7 @@ function CalculateModules(){
 	let StylePref = Number($("#StylePref").val());		let ScalePref = Number($("#ScalePref").val());
 	let SithPop = 0;	let GenPop = 0;		let TotPop = 0;			let NegPop = 0;		let EndPop = 0;
 	let CalcEffPref = Number($("#CalcEffPref").val()); let CalcMod;
-	if($('.App02:visible').length == 0){
-		$('.App02').fadeIn(500);
-		$('.App03').fadeIn(500);
-	}
+	$('.App02:hidden').fadeIn(500); // results columns in all three sections
 	$('').fadeIn(500);
 
 	function CalcPop(TarA, TarB, TarC){	let MathFood = 0; let MathMed = 0; let BufFood = []; let BufMed = []; let PopBuffer = ""; BufFood.length = 0;	BufMed.length = 0;
@@ -409,7 +411,8 @@ function ExportData() {
     var data = {};
     $(".TabData").find("input, select, textarea").each(function () {
         var firstClass = $(this).attr("class")?.split(" ")[0];
-        if (firstClass) {
+        // Module dropdowns are just pickers (their placeholder is disabled, so their value reads as null); don't save them
+        if (firstClass && !$(this).is(".ModuleSelect")) {
             if ($(this).is(":checkbox")) {
                 data[firstClass] = $(this).prop("checked");
             } else if ($(this).is(":radio")) {
@@ -444,7 +447,7 @@ function ImportData() {
     var data = JSON.parse(jsonString);
     $.each(data, function (className, value) {
         var field = $("." + className);
-        if (field.length) {
+        if (field.length && !field.is(".ModuleSelect")) { // older codes saved the module dropdown as null; ignore it
             if (field.is(":checkbox")) {
                 field.prop("checked", value);
             } else if (field.is(":radio")) {

@@ -1740,7 +1740,7 @@ const Engines = [
 		ConstResource3: 24,
 		ConstVolume3: 315,
 		Type: 5
-	},{	id: 84,	
+	},{	id: 129,
 		Name: "Golan IV Storage",
 		Title: "Storage module from the Golan IV set.",
 		Population: 0,

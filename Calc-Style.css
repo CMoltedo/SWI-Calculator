@@ -31,11 +31,11 @@ a{color: var(--Li1);} a:visited{color: }
 .ShMenu table thead tr th{text-align: left; color: var(--Co1);  padding: 2px;}
 .ShMenu table tbody tr td{text-align: left; padding: 2px;}
 .Sol{color: var(--Sol);} .Liq{color: var(--Liq);}
-#DataContent{min-width: 514px; max-width: 600px;}
-#DataContent thead tr th, #DataContent tbody tr td {text-align: left;}
-#DataContent thead tr th{border-bottom: 2px solid var(--Co1);}
-#DataContent thead tr th:nth-last-of-type(2), #DataContent tbody tr td:nth-last-of-type(2){width: 70px;}
-#DataContent thead tr th:nth-last-of-type(1), #DataContent tbody tr td:nth-last-of-type(1){width: 60px;}
+.ModTable{width: 100%; min-width: 514px; margin-top: 4px;}
+.ModTable thead tr th, .ModTable tbody tr td {text-align: left;}
+.ModTable thead tr th{border-bottom: 2px solid var(--Co1);}
+.ModTable thead tr th:nth-last-of-type(2), .ModTable tbody tr td:nth-last-of-type(2){width: 70px;}
+.ModTable thead tr th:nth-last-of-type(1), .ModTable tbody tr td:nth-last-of-type(1){width: 60px;}
 #CalcContent thead tr th, #CalcContent tbody tr td{text-align: left; padding-right: 1px;}
 #CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;}
 #CalcContent thead tr th:nth-of-type(n+3), #CalcContent tbody tr td:nth-of-type(n+3){width: 105px; min-width: 105px; padding-left: 6px; text-align: right;}
@@ -166,10 +166,10 @@ option{background-color: var(--Co3); color: var(--Co2);}
 .Gr-item4{grid-area: Gr-item4; background-color: var(--Co5);}	/*Options*/
 .Gr-item5{grid-area: Gr-item5; background-color: var(--Co5);}	/*Options*/
 .Gr-item6{grid-area: Gr-item6; background-color: var(--Co5);}	/*Options*/
-/* Row 1: modules + total resources side by side (wraps on narrow screens). Row 2: everything else. */
+/* Three stacked sections (production, storage, habitat). Each: module table left, its results right (wraps on narrow screens). */
 .AppGrid{display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 12px;}
-.App01{flex: 0 0 auto;}	.App02{flex: 0 0 auto; display: none;}	.App03{flex: 0 0 100%; display: none; margin-top: 6px;}
-.App03-row{display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px;}
+.AppSection{margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--Co1);}
+.App01{flex: 0 0 540px; max-width: 100%;}	.App02{flex: 0 1 auto; display: none;}
 .Op3{
 	height: 100%;
 	display: grid;

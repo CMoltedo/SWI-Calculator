@@ -6,11 +6,11 @@
 	<script src="jquery-3.7.1.min.js"></script>
 	<script src="jquery-ui.min.js"></script>
 	<script src="lz-string.min.js"></script>
-	<script type="text/javascript" src="Calc-Scripts.js?v2.0103" defer></script>
+	<script type="text/javascript" src="Calc-Scripts.js?v2.0105" defer></script>
 	<script type="text/javascript" src="Basic-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Ship-Scripts.js?v2.0100" defer></script>
-	<script type="text/javascript" src="Array-DB.js?v2.0007"></script>
-	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0104">
+	<script type="text/javascript" src="Array-DB.js?v2.0008"></script>
+	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0105">
     <title>SWI - Station calculator V2.01</title>
 </head>
 <body>
@@ -19,9 +19,10 @@
 	<div class="Gr-item1"><h1>SWI - Station calculator V2.01</h1></div>
 	<div class="Gr-item2">
 		<div class="TabData">
+			<!-- Section 1: production modules | total resources -->
 			<div class="AppGrid">
 				<div class="App01">
-					<div id="ModuleContainer" class="InBl"><select id="SimpleModules" class="SRA w200 h40"></select></div>
+					<div class="InBl"><select id="ProductionModules" class="SRA ModuleSelect w200 h40"></select></div>
 					<div id="SortContainer" class="InBl"> Sort by:
 						<select id="SimpleSorterA" class=" SRB Sort h40 w100">
 							<option value="Name" class="OpSith">Alphabet</option>
@@ -31,21 +32,18 @@
 						</select> Order: 
 						<select id="SimpleSorterB" class="SRC Sort h40 w100">
 							<option value="Ascending" selected>Ascending </option>
-							<option value="descending">Descending </option>
-						</select><br>
-					
+							<option value="Descending">Descending </option>
+						</select>
 					</div>
-					<div id="DataContainer">
-						<table id="DataContent" class="DataContent">
-							<thead>
-								<tr>
-									<th data-sort="Alphabet">Modules</th><th data-sort="Tier" style="display: none;">Tier</th><th data-sort="Type">Type</th><th data-sort="Style" style="display: none;">Faction</th><th data-sort="Input">Number</th><th data-sort="Options">Option</th>
-								</tr>
-							</thead>
-							<tbody>
-							</tbody>
-						</table>
-					</div>
+					<table id="ProductionContent" class="DataContent ModTable">
+						<thead>
+							<tr>
+								<th data-sort="Alphabet">Modules</th><th data-sort="Tier" style="display: none;">Tier</th><th data-sort="Type">Type</th><th data-sort="Style" style="display: none;">Faction</th><th data-sort="Input">Number</th><th data-sort="Options">Option</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
 				</div>
 				<div class="App02">
 					<div id="CalcContainer" class="ExMenu DisNonC wfit">
@@ -57,45 +55,75 @@
 										<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
 									</tr>
 								</thead>
-								<tbody>	
+								<tbody>
 								</tbody>
 							</table>
 						</div>
 					</div>
 				</div>
-				<div class="App03">
-					<div class="App03-row">
-						<div id="ConstructionContainer" class="ExMenu DisNonC mw375" style>
-							<div><b class="Highlight">Construction resources</b></div>
-							<div>
-								<table id="ConstructionContent" class="DataContent">
-									<tbody>	
-									</tbody>
-								</table>
-							</div>
+			</div>
+			<!-- Section 2: storage modules | raw resources -->
+			<div class="AppGrid AppSection">
+				<div class="App01">
+					<div class="InBl"><select id="StorageModules" class="SRD ModuleSelect w200 h40"></select></div>
+					<table id="StorageContent" class="DataContent ModTable">
+						<thead>
+							<tr>
+								<th data-sort="Alphabet">Storage modules</th><th data-sort="Tier" style="display: none;">Tier</th><th data-sort="Type">Type</th><th data-sort="Style" style="display: none;">Faction</th><th data-sort="Input">Number</th><th data-sort="Options">Option</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+				<div class="App02">
+					<div id="RawContainer" class="ExMenu DisNonC mw375">
+						<div><b class="Highlight">Raw Resources</b></div>
+						<div>
+							<table id="RawContent" class="DataContent">
+								<thead>
+									<tr>
+										<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u></th><th><u class="Highlight">Storage Tot</u></th>
+									</tr>
+								</thead>
+								<tbody>
+								</tbody>
+							</table>
 						</div>
-						<div id="PopulationContainer" class="ExMenu DisNonC mw375">
-							<div><b class="Highlight">Population</b></div>
-							<div>
-								<table id="PopulationContent" class="DataContent">
-									<tbody>	
-									</tbody>
-								</table>
-							</div>
+					</div>
+				</div>
+			</div>
+			<!-- Section 3: habitat modules | population + construction resources -->
+			<div class="AppGrid AppSection">
+				<div class="App01">
+					<div class="InBl"><select id="HabitatModules" class="SRE ModuleSelect w200 h40"></select></div>
+					<table id="HabitatContent" class="DataContent ModTable">
+						<thead>
+							<tr>
+								<th data-sort="Alphabet">Habitat modules</th><th data-sort="Tier" style="display: none;">Tier</th><th data-sort="Type">Type</th><th data-sort="Style" style="display: none;">Faction</th><th data-sort="Input">Number</th><th data-sort="Options">Option</th>
+							</tr>
+						</thead>
+						<tbody>
+						</tbody>
+					</table>
+				</div>
+				<div class="App02">
+					<div id="PopulationContainer" class="ExMenu DisNonC mw375">
+						<div><b class="Highlight">Population</b></div>
+						<div>
+							<table id="PopulationContent" class="DataContent">
+								<tbody>
+								</tbody>
+							</table>
 						</div>
-						<div id="RawContainer" class="ExMenu DisNonC mw375 ExMenu DisNonC mw375A">
-							<div><b class="Highlight">Raw Resources</b></div>
-							<div>
-								<table id="RawContent" class="DataContent">
-									<thead>
-										<tr >
-											<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u></th><th><u class="Highlight">Storage Tot</u></th>
-										</tr>
-									</thead>
-									<tbody>	
-									</tbody>
-								</table>
-							</div>
+					</div>
+					<div id="ConstructionContainer" class="ExMenu DisNonC mw375">
+						<div><b class="Highlight">Construction resources</b></div>
+						<div>
+							<table id="ConstructionContent" class="DataContent">
+								<tbody>
+								</tbody>
+							</table>
 						</div>
 					</div>
 				</div>
