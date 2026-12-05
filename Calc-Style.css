@@ -126,7 +126,7 @@ option{background-color: var(--Co3); color: var(--Co2);}
 .Highlight{color: var(--Co1);}
 .Warnlight{color: #8e3838;}
 .F22{font-size: 22px;} .F16{font-size: 16px;} .InBl{display: inline-block;} .In{display: inline;} .w200{width: 200px;}
-.w100{width: 100px;} .mw375{max-width: 375px;} .mw450{max-width: 450px;} .mw320{max-width: 320px; width: 320px;} .mw400{max-width: 400px; width: 400px;} .h34{height: 34px!important;} .h40{height: 40px;} .h100{height: 100px!important;} .h100i{height: 100%;}
+.w100{width: 100px;} .mw375{max-width: 375px;} .mw450{max-width: 450px;} .wfit{width: max-content; max-width: 100%;} .mw320{max-width: 320px; width: 320px;} .mw400{max-width: 400px; width: 400px;} .h34{height: 34px!important;} .h40{height: 40px;} .h100{height: 100px!important;} .h100i{height: 100%;}
 .C-H{cursor: help;} .OptSpan{width: 22px; height: 22px; cursor: pointer;}
 .f-s20{font-size: 20px!important;} .mt-5{margin-top: 5px;} .z99{z-index: 99;}
 
@@ -190,7 +190,7 @@ th.Stn4::after {content: url('Sith.png');}
 		 display: grid;
 		grid-template-areas:
 			"App01 App02 App03";
-		grid-template-columns: 540px 460px 1fr;
+		grid-template-columns: 540px max-content 1fr;
 		grid-template-rows: 1fr;
 	}
 .Op1{border-radius: 0px 8px 0px 0px;	border-top: 2px solid var(--Co1);		border-right: 2px solid var(--Co1); padding: 4px;}
@@ -256,7 +256,7 @@ th.Stn4::after {content: url('Sith.png');}
 .Gr-item4{grid-area: Gr-item4; background-color: var(--Co5);}	/*Options*/
 .Gr-item5{grid-area: Gr-item5; background-color: var(--Co5);}	/*Options*/
 .Gr-item6{grid-area: Gr-item6; background-color: var(--Co5);}	/*Options*/
-.App01{grid-area:App01;}	.App02{grid-area:App02; display: none;}	.App03{grid-area:App03; display: none;}
+.App01{grid-area:App01;}	.App02{grid-area:App02; display: none; padding-right: 10px;}	.App03{grid-area:App03; display: none;}
 .Op3{
 	height: 100%;
 	display: grid;
