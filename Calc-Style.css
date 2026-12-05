@@ -36,10 +36,13 @@ a{color: var(--Li1);} a:visited{color: }
 .ModTable thead tr th{border-bottom: 2px solid var(--Co1);}
 .ModTable thead tr th:nth-last-of-type(2), .ModTable tbody tr td:nth-last-of-type(2){width: 70px;}
 .ModTable thead tr th:nth-last-of-type(1), .ModTable tbody tr td:nth-last-of-type(1){width: 60px;}
-#CalcContent thead tr th, #CalcContent tbody tr td{text-align: left; padding-right: 1px;}
-#CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;}
-#CalcContent thead tr th:nth-of-type(n+3), #CalcContent tbody tr td:nth-of-type(n+3){width: 105px; min-width: 105px; padding-left: 6px; text-align: right;}
-#CalcContent thead tr th:nth-of-type(2), #CalcContent tbody tr td:nth-of-type(2){min-width: 130px;}
+/* Result boxes (Total, Raw, Population, Construction): same width, label column flexes, number columns fixed + right aligned */
+.ResBox{width: 540px; max-width: 100%;}
+.ResTable{width: 100%;}
+.ResTable thead tr th, .ResTable tbody tr td{text-align: left; padding-right: 1px;}
+.ResTable thead tr th.Num, .ResTable tbody tr td.Num{width: 105px; min-width: 105px; padding-left: 6px; text-align: right;}
+#CalcContent thead tr th:first-of-type, #CalcContent tbody tr td:first-of-type{width: 3px; min-width: 3px; max-width: 3px;} /* tier colour marker */
+.ResTable tr.EmptyRow td{font-style: italic; opacity: 0.7; padding: 4px 6px; text-align: left;}
 /* Numbers: fixed-width digits so columns line up, right aligned */
 .Num{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;}
 input[type="number"]{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'DejaVu Sans Mono', 'Courier New', monospace; font-variant-numeric: tabular-nums;}
@@ -47,8 +50,10 @@ input[type="number"]{font-family: ui-monospace, 'Cascadia Mono', Consolas, 'Deja
 .NumNeg{color: #c62828;}
 
 /* Inputs */
-input[type="checkbox"]{appearance: none; -webkit-appearance: none; width: 20px; height: 20px; background-color: var(--Co4); border: 2px solid #c0c0c0; border-radius: 4px; cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease;}
-input[type="checkbox"]:checked {background-color: var(--Co1); border-color: var(--Co1);}
+input[type="checkbox"]{appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 0; background-color: #ffffff; border: 2px solid #8a8a8a; border-radius: 4px; cursor: pointer; background-repeat: no-repeat; background-position: center; background-size: 80%; transition: background-color 0.15s ease, border-color 0.15s ease;}
+input[type="checkbox"]:checked {background-color: var(--Co1); border-color: var(--Co1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");}
+input[type="checkbox"]:hover {border-color: var(--Co1);}
+input[type="checkbox"]:focus-visible {outline: 2px solid var(--Co1); outline-offset: 2px;}
 input[type="checkbox"] + label {font-family: 'Poppins', sans-serif; font-size: 16px; color: #2e7d32; cursor: pointer; transition: color 0.3s ease;}
 input[type="checkbox"] + label:hover {color: var(--Co1);}
 input[type="text"] {width: 200px; height: 30px; background-color: var(--Co4); border: 2px solid #c0c0c0; border-radius: 6px; font-size: 14px; padding: 1px 10px; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1); transition: all 0.3s ease; margin-left: 8px; color: var(--Co1);}
@@ -81,7 +86,7 @@ option{background-color: var(--Co3); color: var(--Co2);}
 
 .Highlight{color: var(--Co1);}
 .F22{font-size: 22px;} .F16{font-size: 16px;} .InBl{display: inline-block;} .In{display: inline;} .w200{width: 200px;}
-.w100{width: 100px;} .mw375{max-width: 375px;} .wfit{width: max-content; max-width: 100%;} .h34{height: 34px!important;} .h40{height: 40px;} .h100{height: 100px!important;} .h100i{height: 100%;}
+.w100{width: 100px;} .h34{height: 34px!important;} .h40{height: 40px;} .h100{height: 100px!important;} .h100i{height: 100%;}
 .C-H{cursor: help;} .OptSpan{width: 22px; height: 22px; cursor: pointer;}
 .mt-5{margin-top: 5px;} .z99{z-index: 99;}
 

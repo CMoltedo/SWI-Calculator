@@ -51,7 +51,7 @@ $(document).ready(function() {
 		});
 	}
 	Generate();
-	$(document).on("change", "#MiningOpt", function(){ let xm = $('#MiningOpt').val(); if (xm === "1") { ShipDisclaimer(); Revealer('', 'id', 'ShipContainer', '1'); } else { Revealer('', 'id', 'ShipContainer'); }});
+	$(document).on("change", "#MiningOpt", function(){ if ($('#MiningOpt').is(':checked')) { ShipDisclaimer(); Revealer('', 'id', 'ShipContainer', '1'); } else { Revealer('', 'id', 'ShipContainer'); }});
 	$('#SimpleSorterA').on('change', function(){ const selectedValue = $(this).val(); const allowedDataSorts = ['Alphabet', 'Input', 'Options', selectedValue]; $(ModuleTables).each(function(){ const table = $(this); table.find('thead th').each(function(index) { const dataSort = $(this).attr('data-sort'); if(allowedDataSorts.includes(dataSort)){ $(this).show(); table.find(`tbody tr td:nth-child(${index + 1})`).show(); } else { $(this).hide(); table.find(`tbody tr td:nth-child(${index + 1})`).hide(); }});});});
 	$('#SortContainer').on('change', '.Sort', filterAndSortTable);
 	// Picking a module in any section's dropdown shows its row (or hides it and zeroes it if already shown)
@@ -225,6 +225,7 @@ const Rfilt = Type;
 			$(TarB + RT).fadeIn(200);
 		}
 	}
+	if ($(TarA).children('tr').length === 0) { $(TarA).append(`<tr class="EmptyRow"><td colspan="5">No resources yet. Add modules and calculate.</td></tr>`); }
 	$(TarC).slideDown(350);
 }
 function RawResource(TarA, TarB, TarC){
@@ -257,6 +258,7 @@ ConstrResources.forEach(Constrfilter => {
 	ConsBuffer += `<tr id="ConsId${Constrfilter.id}" data-type="${Constrfilter.Type}" data-tier="${Constrfilter.Tier}" data-Style="${Constrfilter.Style}"><td>${Constrfilter.Name}</td><td style="display: none;" >${Constrfilter.Tier}</td><td style="display: none;">${Constrfilter.Type}</td><td style="display: none;" >${Constrfilter.Style}</td><td class="Num">${Fmt(Constrfilter.ConstrVolume)}</td></tr>`;
 });
 $(TarA).remove();
+if (ConsBuffer === "") { ConsBuffer = `<tr class="EmptyRow"><td colspan="5">No construction resources yet.</td></tr>`; }
 $(TarB).append(ConsBuffer);
 $(TarC).slideDown(350);
 }
@@ -264,9 +266,9 @@ function CalculateModules(){
 	let RawBuffer = "";	let RawS = 0;	let RawL = 0; let StoreLConvert; let StoreSConvert; let StoreS = 0; let StoreL = 0; let Sstorage = 0;	let Lstorage = 0;	let Cstorage = 0;
 	let SwapArray = JSON.parse(JSON.stringify(Modules));
 	let multiplier = 0;	let ModNeed;	let SunPref = Number($("#SunPref").val());
-	let StylePref = Number($("#StylePref").val());		let ScalePref = Number($("#ScalePref").val());
+	let StylePref = Number($("#StylePref").val());		let ScalePref = $("#ScalePref").is(':checked') ? 1 : 0;
 	let SithPop = 0;	let GenPop = 0;		let TotPop = 0;			let NegPop = 0;		let EndPop = 0;
-	let CalcEffPref = Number($("#CalcEffPref").val()); let CalcMod;
+	let CalcEffPref = $("#CalcEffPref").is(':checked') ? 1 : 0; let CalcMod;
 	$('.App02:hidden').fadeIn(500); // results columns in all three sections
 	$('').fadeIn(500);
 
@@ -428,7 +430,7 @@ function ExportData() {
         var fieldId = $(this).attr("id");
         if (fieldId && fieldId !== "AutoCalc") {
             if ($(this).is(":checkbox")) {
-                data[fieldId] = $(this).prop("checked");
+                data[fieldId] = $(this).prop("checked") ? "1" : "0";
             } else {
                 data[fieldId] = $(this).val();
             }
@@ -470,7 +472,7 @@ function ImportData() {
         var field = $("#" + fieldId);
         if (field.length) {
             if (field.is(":checkbox")) {
-                field.prop("checked", value);
+                field.prop("checked", value === true || value === "1" || value === 1); // "1"/"0" from the old dropdowns
             } else {
                 field.val(value);
             }

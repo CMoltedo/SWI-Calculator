@@ -6,11 +6,11 @@
 	<script src="jquery-3.7.1.min.js"></script>
 	<script src="jquery-ui.min.js"></script>
 	<script src="lz-string.min.js"></script>
-	<script type="text/javascript" src="Calc-Scripts.js?v2.0105" defer></script>
+	<script type="text/javascript" src="Calc-Scripts.js?v2.0106" defer></script>
 	<script type="text/javascript" src="Basic-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Ship-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Array-DB.js?v2.0008"></script>
-	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0105">
+	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0106">
     <title>SWI - Station calculator V2.01</title>
 </head>
 <body>
@@ -46,10 +46,10 @@
 					</table>
 				</div>
 				<div class="App02">
-					<div id="CalcContainer" class="ExMenu DisNonC wfit">
+					<div id="CalcContainer" class="ExMenu DisNonC ResBox">
 						<div><b class="Highlight">Total resources</b></div>
 						<div>
-							<table id="CalcContent" class="DataContent">
+							<table id="CalcContent" class="DataContent ResTable">
 								<thead>
 									<tr>
 										<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
@@ -77,13 +77,13 @@
 					</table>
 				</div>
 				<div class="App02">
-					<div id="RawContainer" class="ExMenu DisNonC mw375">
+					<div id="RawContainer" class="ExMenu DisNonC ResBox">
 						<div><b class="Highlight">Raw Resources</b></div>
 						<div>
-							<table id="RawContent" class="DataContent">
+							<table id="RawContent" class="DataContent ResTable">
 								<thead>
 									<tr>
-										<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u></th><th><u class="Highlight">Storage Tot</u></th>
+										<th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num"><u class="Highlight">Storage Req</u></th><th class="Num"><u class="Highlight">Storage Tot</u></th>
 									</tr>
 								</thead>
 								<tbody>
@@ -108,19 +108,19 @@
 					</table>
 				</div>
 				<div class="App02">
-					<div id="PopulationContainer" class="ExMenu DisNonC mw375">
+					<div id="PopulationContainer" class="ExMenu DisNonC ResBox">
 						<div><b class="Highlight">Population</b></div>
 						<div>
-							<table id="PopulationContent" class="DataContent">
+							<table id="PopulationContent" class="DataContent ResTable">
 								<tbody>
 								</tbody>
 							</table>
 						</div>
 					</div>
-					<div id="ConstructionContainer" class="ExMenu DisNonC mw375">
+					<div id="ConstructionContainer" class="ExMenu DisNonC ResBox">
 						<div><b class="Highlight">Construction resources</b></div>
 						<div>
-							<table id="ConstructionContent" class="DataContent">
+							<table id="ConstructionContent" class="DataContent ResTable">
 								<tbody>
 								</tbody>
 							</table>
@@ -133,11 +133,11 @@
     <div class="Gr-item3">
 		<div class="Op2 h100i">
 			<div class="OpCon"><label for="AutoCalc" title="Recalculate whenever a module quantity changes.">Auto-calculate</label><div class="OpCtl"><input type="checkbox" id="AutoCalc"></div></div>
-			<div class="OpCon"><label for="ScalePref" title="Allow the calculator to lower module counts you entered when fewer are needed.">Downscale modules</label><div class="OpCtl"><select id="ScalePref"><option value="1" selected>Yes</option><option value="0">No, keep mine</option></select></div></div>
+			<div class="OpCon"><label for="ScalePref" title="Allow the calculator to lower module counts you entered when fewer are needed.">Downscale modules</label><div class="OpCtl"><input type="checkbox" id="ScalePref" checked></div></div>
+			<div class="OpCon"><label for="CalcEffPref" title="Assume every module runs at peak efficiency, which needs enough population. Suggests fewer modules.">Assume max efficiency</label><div class="OpCtl"><input type="checkbox" id="CalcEffPref"></div></div>
+			<div class="OpCon"><label for="MiningOpt" title="Partially implemented: only the ship and sector selectors work so far.">Mining ships (experimental)</label><div class="OpCtl"><input type="checkbox" id="MiningOpt"></div></div>
 			<div class="OpCon"><label for="StylePref" title="Suggest modules of this faction first. Another faction is used when none exists.">Preferred faction</label><div class="OpCtl"><select id="StylePref"></select></div></div>
 			<div class="OpCon"><label for="SunPref" title="Sector sunlight level, usually 0&ndash;400%. Scales solar energy output.">Sunlight (%)</label><div class="OpCtl"><input id="SunPref" type="number" value="100"></div></div>
-			<div class="OpCon"><label for="CalcEffPref" title="Assume every module runs at peak efficiency, which needs enough population. Suggests fewer modules.">Assume max efficiency</label><div class="OpCtl"><select id="CalcEffPref"><option value="0">No</option><option value="1">Yes</option></select></div></div>
-			<div class="OpCon"><label for="MiningOpt" title="Partially implemented: only the ship and sector selectors work so far.">Mining ships (experimental)</label><div class="OpCtl"><select id="MiningOpt"><option value="0">No</option><option value="1">Yes</option></select></div></div>
 		</div>
 	</div>
 	<div class="Gr-item4">
