@@ -1,5 +1,5 @@
 /* Globals */
-let calcManiSheet;	let current;
+let calcManiSheet;	const current = 1; // module inputs are named Input_M1_<id>
 // Format a number with thousands separators (e.g. 1234567 -> "1,234,567")
 function Fmt(n){ const v = Number(n); if (n === "" || n === null || n === undefined || isNaN(v)) { return n; } return v.toLocaleString('en-US', { maximumFractionDigits: 2 }); }
 // Same as Fmt, but shows an explicit sign for non-zero values (e.g. "+1,200" / "-350")
@@ -18,7 +18,6 @@ $(document).ready(function() {
 	SelectOptions(Jumps, 'HeliumJumps', ' ', 'id', 'Hj', 'id', 0, 'Alphabet', 'Ascending', 'Hel', '', '');
 	SelectOptions(Jumps, 'TibJumps', ' ', 'id', 'Tj', 'id', 0, 'Alphabet', 'Ascending', 'Tib', '', '');
 	
-	$(".Drop-But").click(function (){ const nextSibling = $(this).next();if (nextSibling.is(":visible")){nextSibling.slideUp(200);} else {nextSibling.slideDown(200);}});
 	//note to self, dont move.
 	var FuncMapping = {"Name": 0, "Tier": 1, "Type": 2, "Style": 3 };
 	function filterAndSortTable(){
@@ -44,7 +43,6 @@ $(document).ready(function() {
 			: valB.localeCompare(valA);
 		}
 		});
-	RunOnce();
 	$FuncTar.empty().append(sortedRows);
 	}
 	Generate();
@@ -56,20 +54,6 @@ $(document).ready(function() {
 	$(document).on("click",".SwiClean",function(){this.parentElement.parentElement.children[4].children[0].value = "0";});
 	$(document).on("change", "#SolidMiners", () => ShipPreview(2, Number($("#SolidMiners").val())));
 	$(document).on("change", "#LiquidMiners", () => ShipPreview(3, Number($("#LiquidMiners").val())));
-	$(document).on("change", "input[type=checkbox]", function(){const classList = $(this).attr("class").split(" "); if(classList[0] === "FilterToggle"){ const combinedClass = `.${classList[1]}${classList[2]}`; if (this.checked) { $(combinedClass).css("display", "table-cell"); } else { $(combinedClass).attr("style", "display: none !important");}}
-	
-	
-	
-	if (classList[0] === "FilterToggleRow") {const combinedClass = `.${classList[1]}${classList[2]}`; if (this.checked) { $(combinedClass).css("display", "table-row"); } else { $(combinedClass).attr("style", "display: none !important");}}});
-	$('#SpreadTable').on('mouseenter', 'td', function (){const table = $(this).closest('table'); const colIndex = $(this).index();	table.find('tr').each(function(){ $(this).find('td').eq(colIndex).addClass('highlight-column'); }); $(this).parent().addClass('highlight-row');});
-	$('#SpreadTable').on('mouseleave', 'td', function (){const table = $(this).closest('table'); const colIndex = $(this).index(); table.find('tr').each(function(){ $(this).find('td').eq(colIndex).removeClass('highlight-column');}); $(this).parent().removeClass('highlight-row');});
-	const $root = $("html"); const savedTheme = localStorage.getItem("theme"); if (savedTheme) { $root.addClass(savedTheme); } else { $root.addClass("light-mode"); }
-	$("#theme-toggle").on("click", () => { if ($root.hasClass("dark-mode")) { $root.removeClass("dark-mode").addClass("light-mode"); localStorage.setItem("theme", "light-mode"); } else { $root.removeClass("light-mode").addClass("dark-mode"); localStorage.setItem("theme", "dark-mode");};});
-});
-const Tabs = $('.Tab'); const TabData = $('.TabData'); Tabs.each(function(index, Tab) {
-    $(Tab).on('click', function() {
-		Tabs.removeClass('active'); Tabs.eq(index).addClass('active'); TabData.removeClass('active'); TabData.eq(index).addClass('active'); current = index;
-    });
 });
 // Sort Selection
 function SelectSort(){ 
@@ -410,24 +394,15 @@ function CalculateModules(){
 		}
 	}
 	SubRoutine(1);
-	if(current === 1){
-		CalcPop('#PopulationContent tbody tr', '#PopulationContent tbody', '#PopulationContainer div');
-		NormalResources('#CalcContent tbody', '#rch', '#CalcContainer div');
-		RawResource('#RawContent tbody tr', '#RawContent tbody', '#RawContainer div')
-		ConstrResource('#ConstructionContent tbody tr', '#ConstructionContent tbody','#ConstructionContainer div');
-	}
-	if(current === 2){
-		CalcPop('#PopulationContenta tbody tr', '#PopulationContenta tbody', '#PopulationContainera div');
-		NormalResources('#CalcContenta tbody', '#rch', '#CalcContainera div');
-		RawResource('#RawContenta tbody tr', '#RawContenta tbody', '#RawContainera div')
-		ConstrResource('#ConstructionContenta tbody tr', '#ConstructionContenta tbody','#ConstructionContainera div');
-		update();
-	}
+	CalcPop('#PopulationContent tbody tr', '#PopulationContent tbody', '#PopulationContainer div');
+	NormalResources('#CalcContent tbody', '#rch', '#CalcContainer div');
+	RawResource('#RawContent tbody tr', '#RawContent tbody', '#RawContainer div');
+	ConstrResource('#ConstructionContent tbody tr', '#ConstructionContent tbody','#ConstructionContainer div');
 	SwapResources = JSON.parse(JSON.stringify(resources));
 }
 function ExportData() {
     var data = {};
-    $(".TabData.active").find("input, select, textarea").each(function () {
+    $(".TabData").find("input, select, textarea").each(function () {
         var firstClass = $(this).attr("class")?.split(" ")[0];
         if (firstClass) {
             if ($(this).is(":checkbox")) {
@@ -460,7 +435,7 @@ function ImportData() {
     if (!compressed) return;
 
     var jsonString = LZString.decompressFromBase64(compressed);
-    if (!jsonString){ alert("Decoding failed: Please select the right tab. Or invalid data."); return; }
+    if (!jsonString){ alert("Decoding failed: invalid data."); return; }
     var data = JSON.parse(jsonString);
     $.each(data, function (className, value) {
         var field = $("." + className);
@@ -493,183 +468,4 @@ function ImportData() {
             }
         }
     });
-}
-function PopulateSubmenu(TarArray, TarOpt, TarIntroA, TarIntroB, UniTar, TarClassA, TarClassB, TarLocA, TarLocB, FolLine, FolClass){
-	if(TarLocA && UniTar){
-		let SwapArray = JSON.parse(JSON.stringify(TarArray));
-		let SwapExit = "";
-		if(TarIntroA && TarIntroB){
-			SwapExit += `<div class="${TarIntroB}">${TarIntroA}</div>`;
-		}
-		switch(TarOpt){ 
-			case 1:
-				SwapArray.forEach(Entry => {
-					let Opt = "";
-					if (Entry.Check) {
-						if (Entry.Check === 1) {
-							Opt = "checked";
-						}
-					}
-					SwapExit += `<div class="${TarClassA}"><label for="${UniTar}${Entry.id}"><input id="${UniTar}${Entry.id}" class="${UniTar}${Entry.id} ${TarClassB}" type="checkbox" ${Opt}>${Entry.Name}</label></div>`;
-				});
-			break;
-			default:
-			break;
-		}
-		if(FolLine === 1){
-			if(!FolClass){
-				SwapExit += `<div class="dropdown-div"></div>`;
-			} else { 
-				SwapExit += `<div class="${FolClass}"></div>`;
-			}
-		}
-		if(TarLocB == "id" || TarLocB == "class" ){
-			if(TarLocB == "id"){
-				$('#'+TarLocA).append(SwapExit);
-			} else {
-				$('.'+TarLocA).append(SwapExit);			
-			}
-		}
-		
-	} else { console.log('Critical error. No menu location or unique target selected.'); }
-}
-function updateCssRule(selector, property, value) {
-    const styleElement = document.querySelector("style"); // Find the <style> element
-	if (!styleElement){console.error("<Style> Not Found"); return;}
-	const styleSheet = Array.from(document.styleSheets).find(sheet => sheet.ownerNode === styleElement );
-    if(!styleSheet){console.error("Style Not Found"); return;}
-	$.each(styleSheet.cssRules, (_, rule) => {
-		if (rule.selectorText === selector) {
-			rule.style[property] = value;
-		}
-	});
-}
-function SpreadSheet(){
-	let SwapResources = JSON.parse(JSON.stringify(resources));	let SwapArray = JSON.parse(JSON.stringify(Modules));
-	let Z = 0;	let c1 = 0; let E1 =  ""; let c2 = 0; let E2 =  ""; let c3 = 0; let E3 =  ""; let c4 = 0; let E4 =  "";
-	SwapArray.sort((a, b) => a.Type - b.Type);
-	SwapResources.sort((a, b) => b.Storage - a.Storage);
-	let Buffer = `<thead><tr><th>Module</th><th>Input</th>`;
-	SwapResources.forEach(AResA => {
-		if(c1 % 2 === 0) { E1 = " caSto"+AResA.Storage; } else { E1 = " cbSto"+AResA.Storage;}
-		Buffer += `<th class="Side Tyn${AResA.Type} Stn${AResA.Style} Tin${AResA.Tier} Sto${AResA.Storage}${E1}">${AResA.Name}</th>`;
-		c1++;
-	});
-	Buffer += `<th>Module</th></tr></thead><tbody><tr><td></td><td>Total</td>`;
-	SwapResources.forEach(AResB => {
-		if(c2 % 2 === 0) { E2 = " caSto"+AResB.Storage; } else { E2 = " cbSto"+AResB.Storage;}
-		Buffer += `<td class="Tyn${AResB.Type} Stn${AResB.Style} Tin${AResB.Tier} Sto${AResB.Storage}${E2} Num" id="SprdTop${AResB.id}">0</td>`;
-		c2++;
-	});	
-	Buffer += `</tr>`;
-	SwapArray.forEach(moduleA => {
-		let Ex = "";
-		if(Z % 2 === 0) { Ex = " raTyn"+moduleA.Type; } else { Ex = " rbTyn"+moduleA.Type;  }
-		Buffer += `<tr class="rTyn${moduleA.Type} rStn${moduleA.Style} rTin${moduleA.Tier}${Ex}"><td>${moduleA.Name}</td><td><input class="z${moduleA.id} ModEd${moduleA.id}" type="number" onchange="update();" id="Input_M2_${moduleA.id}"></td>`;
-		SwapResources.forEach(AResC => {	let Temp = ""; 
-			if(AResC.id === moduleA.InputResource1 || AResC.id === moduleA.InputResource2 || AResC.id === moduleA.InputResource3 || AResC.id === moduleA.InputResource4 || AResC.id === moduleA.InputResource5 || AResC.id === moduleA.OutputResource1 || AResC.id === moduleA.OutputResource2){
-				Temp = "0";
-			}
-				Buffer += `<td class="Tyn${AResC.Type} Stn${AResC.Style} Tin${AResC.Tier} Sto${AResC.Storage} Num" id="Mod${moduleA.id}Res${AResC.id}">${Temp}</td>`;
-		});
-		Buffer += `<td>${moduleA.Name}</td></tr>`;
-		Z++;	
-	});
-	Buffer += `<tr><td></td><td>Total</td>`;
-	SwapResources.forEach(AResD => {
-		if(c3 % 2 === 0) { E3 = " caSto"+AResD.Storage; } else { E3 = " cbSto"+AResD.Storage;}
-		Buffer += `<td class="Tyn${AResD.Type} Stn${AResD.Style} Tin${AResD.Tier} Sto${AResD.Storage}${E3} Num" id="SprdBot${AResD.id}">0</td>`;
-		c3++;
-	});
-	Buffer += `</tr><tr><td>Module</td><td>Input</td>`;
-	SwapResources.forEach(AResE => {
-		if(c4 % 2 === 0) { E4 = " caSto"+AResE.Storage; } else { E4 = " cbSto"+AResE.Storage;}
-		Buffer += `<td class="Side Tyn${AResE.Type} Stn${AResE.Style} Tin${AResE.Tier} Sto${AResE.Storage}${E4}">${AResE.Name}</td>`;
-		c4++;
-	});
-	Buffer += `<td>Module</td></tr></tbody>`;
-	$('#SpreadTable').append(Buffer);
-	
-}
-function Render(){
-	updateCssRule('.rTyn5' ,'display', 'none');
-	updateCssRule('.rTyn6' ,'display', 'none');
-	$('.MainSwitch').remove();
-	$('#SpreadContainer').fadeIn(200);
-}
-let Firstcheck = 0;
-function RunOnce(){
-	if(Firstcheck === 0){
-		SpreadSheet();
-		PopulateSubmenu(Type, 1, 'Type', 'dropdown-header Highlight F22', 'FilterToggleRow rTyn ', '', '', 'SRow', 'id', 1, '');
-		PopulateSubmenu(Style, 1, 'Faction', 'dropdown-header Highlight F22', 'FilterToggleRow rStn ', '', '', 'SRow', 'id', 1, '');
-		PopulateSubmenu(Tier, 1, 'Tier', 'dropdown-header Highlight F22', 'FilterToggleRow rTin ', '', '', 'SRow', 'id', 0, '');
-		PopulateSubmenu(Storage, 1, 'Storage', 'dropdown-header Highlight F22', 'FilterToggle Sto ', '', '', 'SColumn', 'id', 1, '');
-		PopulateSubmenu(Type, 1, 'Type', 'dropdown-header Highlight F22', 'FilterToggle Tyn ', '', '', 'SColumn', 'id', 1, '');
-		PopulateSubmenu(Style, 1, 'Faction', 'dropdown-header Highlight F22', 'FilterToggle Stn ', '', '', 'SColumn', 'id', 1, '');
-		PopulateSubmenu(Tier, 1, 'Tier', 'dropdown-header Highlight F22', 'FilterToggle Tin ', '', '', 'SColumn', 'id', 0, '');
-		Render();
-		Firstcheck++;
-	}	
-}
-function update(){
-	let SwapResources = JSON.parse(JSON.stringify(resources));	let SwapArray = JSON.parse(JSON.stringify(Modules));
-	let inp; let outp;	let CalcEffPref = Number($("#CalcEffPref").val());	let CalcMod;	let SunPref = Number($("#SunPref").val());
-	let numa = 0; let numb = 0; let ResCalcArray = []; let UpdateResa = []; let UpdateResb = []; let I = 0;
-	const InpField = document.querySelectorAll('#SpreadTable input');
-	InpField.forEach((input) => {
-		if (input.value.trim() !== '') {
-			I++;
-			const Target = input.classList.length > 0 ? input.classList[0] : null;
-			let multiplier = $(`#Input_M${current}_${Target}`).val();
-			ResCalcArray = SwapArray.find(Mitem => Mitem.id === Number(Target));
-			if(ResCalcArray){
-				for(let MT = 5; MT >= 0; MT--){
-					inp = "InputResource"+MT; outp = "OutputResource"+MT;
-					inpv = "InputVolume"+MT;	outpv = "OutputVolume"+MT;
-					numa = Math.ceil(ResCalcArray[inpv] * multiplier);
-					UpdateResa = SwapResources.find(Raitem => Raitem.id === ResCalcArray[inp]);
-					$('#Mod'+Target+'Res'+ResCalcArray[inp]).html(Fmt(numa));
-					$('#Mod'+Target+'Res'+ResCalcArray[inp]).css({'color': '#ff7a7a', 'font-weight': 'bold'});
-					if(UpdateResa){
-						UpdateResa.InVolume = UpdateResa.InVolume + numa;
-					} else {}
-					if(CalcEffPref === 1){
-						CalcMod = 1 + (1 * ResCalcArray.MaxEfficiency);
-					} else {
-						CalcMod = 1;
-					}
-					if(outp === 1){
- 						numb = Math.ceil(((ResCalcArray[outpv] * CalcMod) /100) * SunPref * multiplier);
- 					} else {
- 						numb = Math.ceil((ResCalcArray[outpv] * CalcMod) * multiplier);
- 					}
-					UpdateResb = SwapResources.find(Rbitem => Rbitem.id === ResCalcArray[outp]);
-					if(UpdateResb){
-						UpdateResb.OutVolume = UpdateResb.OutVolume + numb;
-					} else {}
-					$('#Mod'+Target+'Res'+ResCalcArray[outp]).html(Fmt(numb));
-					$('#Mod'+Target+'Res'+ResCalcArray[outp]).css({'color': '#4caf50', 'font-weight': 'bold'});
-				}
-			}
-		}
-	});
-	if(I > 0){
-		SwapResources.forEach(AResA => {
-			x = AResA.OutVolume + AResA.InVolume;
-			if(x < 0){
-				$('#SprdTop'+AResA.id).css({'color': '#ff7a7a', 'font-weight': 'bold'});
-				$('#SprdBot'+AResA.id).css({'color': '#ff7a7a', 'font-weight': 'bold'});
-			} else if(x === 0){
-				$('#SprdTop'+AResA.id).css({'color': '#000000', 'font-weight': 'normal'});
-				$('#SprdBot'+AResA.id).css({'color': '#000000', 'font-weight': 'normal'});
-			} else {
-				$('#SprdTop'+AResA.id).css({'color': 'var(--Tx1)', 'font-weight': 'bold'});
-				$('#SprdBot'+AResA.id).css({'color': 'var(--Tx1)', 'font-weight': 'bold'});
-			}
-			$('#SprdTop'+AResA.id).html(Fmt(x));
-			$('#SprdBot'+AResA.id).html(Fmt(x));
-		});
-	}
-
 }

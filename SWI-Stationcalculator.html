@@ -6,279 +6,96 @@
 	<script src="jquery-3.7.1.min.js"></script>
 	<script src="jquery-ui.min.js"></script>
 	<script src="lz-string.min.js"></script>
-	<script type="text/javascript" src="Calc-Scripts.js?v2.0101" defer></script>
+	<script type="text/javascript" src="Calc-Scripts.js?v2.0102" defer></script>
 	<script type="text/javascript" src="Basic-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Ship-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Array-DB.js?v2.0007"></script>
-	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0101">
+	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0102">
     <title>SWI - Station calculator V2.01</title>
-	<style>
-		
-.Tin0{display: table-cell;}	.Tin1{display: table-cell;}	.Tin2{display: table-cell;}	.Tin3{display: table-cell;}	.Tin4{display: table-cell;}
-.Stn1{display: table-cell;}	.Stn2{display: table-cell;}	.Stn3{display: table-cell;}	.Stn4{display: table-cell;}
-.Tyn1{display: table-cell;}	.Tyn2{display: table-cell;}	.Tyn3{display: table-cell;}	.Tyn4{display: table-cell;}	.Tyn5{display: none;}	.Tyn6{display: table-cell;}	
-.Sto1{display: table-cell;}	.Sto2{display: table-cell;} .Sto3{display: table-cell;}
-.rTin0, .rTin1, .rTin2, .rTin3, .rTin4, .rStn1, .rStn2, .rStn3, .rStn4 { display: table-row; }
-.rTyn1{display: table-row;}
-.rTyn2{display: table-row;}
-.rTyn3{display: table-row;}
-.rTyn4{display: table-row;}
-.rTyn5{display: table-row;}
-.rTyn6{display: table-row;}
-.Side{writing-mode: vertical-lr; transform: rotate(180deg); text-align: center; vertical-align: middle; padding: 1px 6px;}
-</style>
 </head>
 <body>
 <div id="ShipDisclaimer" Class="MsgBox DisNon z99"></div>
 <div class="Calc-Container">
 	<div class="Gr-item1"><h1>SWI - Station calculator V2.01</h1></div>
 	<div class="Gr-item2">
-		<div class="Ta1">
-			<div class="Ta1-01">
-				<div class="Tab active">Info</div><div class="Tab">Simple</div><div class="Tab" onclick="RunOnce();">Spreadsheet</div><div class="Tab">F.A.Q</div><div title="Light/Dark Mode" class="f-s20" id="theme-toggle">💡</div>
-			</div>
-			<div class="Ta1-11">
-				<div class="TabData active">
-				<div class="mt-5"><b class="Highlight F22"><u>Information:</u></b><br>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">General information</button>
-					<div class="dropdown-menu mw320">
-						<b class="Highlight">1.</b> This is a functional release. Most data are added by hand. So there might be a typo.<br>
-						<b class="Highlight">2.</b> Find a bug? Please let me know. If i don't know it I can't fix it.<br>
-						<b class="Highlight">3.</b> The tabs<br>
-						<b class="Highlight">-- Simple: </b> This is a fully functional calculator that is easiest on the eye.<br>
-						<b class="Highlight">-- Spreadsheet: </b>A large spreadsheet like calculator. Rather chunky, but does display info more implicitly.<br>
-						<b class="Highlight">-- F.a.q: </b> I have answered some qeustions and give some additional information!<br>
-						<b class="Highlight">4.</b> Come from the wiki and want a fullscreen version? Click <a href="https://r3dpriest.github.io/SWI-Calculator/SWI-Stationcalculator.html">here</a><br><br>
-						<b class="Highlight">5.</b> Came here directly? Check the <a href="https://swi.siifr.net/">wiki</a>! 
-					</div>
-					</div>
-				</div>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Example station</button>
-					<div class="dropdown-menu mw320">
-						<textarea>N4IgygSggiBcB2BXANsgNOCBhOIoGcBjAU3gBMBLeAcxAwC8BGXABjpHoCZduGA2Pq3b0AzLmb8A7EIYAWMbBBs53Rco6zma4bJkbB2uQFY99WbsMcRJy005alwmyF5WDjhiOm336+t5AJDj4ADlMwxVd6AE5TRjZbEVjbRgc/RlVA4T5kjw0AvxCFPPojBJLZXL9ZCJKjNKdMwosSxmKo6PK/I2c/aKbhaIaGEIKnFsKq4RDa7uLC32ne4XiulZYBhnjhjmixhmipg9nBicHFg+Wtzk2ODPmVxhOGI2e7zjWtxiO7xiuOIz7X5ApiMC6/W6lcGgs5fB4vH4xeEcELlMQjTJBeh8TK6EYOKKSEGSRF8Hb+N7+WEcSTQvifGn/JgtLGSBlMZys8lgngrEFPUyydnfUwfXn8ZHY6lccmSSE3UWSzgs4ScJmcdxRESUyRKgJRPjqymcXJYkTlM0OM2ZQRbFiI1Lc+JxFjQ+KU+L8liS+JM+LSkTFM0tVxgAAuAE9kMQAAoAJ2IADNxOwwIQAIbR+NJvRgRDwbPJxSrdhYTOEACiicThZTAF8gA=</textarea>
-					</div>
-					</div>
-				</div>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Alternatives</button>
-					<div class="dropdown-menu mw320">
-						<b class="Highlight">1.</b> My <b class="Highlight">old legacy calculator <a class=" F22" href="https://r3dpriest.github.io/SWI-Calculator/SWI-Stationcalculator-old.html">here</a></b>.<br>
-						<b class="Highlight">2.</b> The user <u class="Highlight" title="danieboy3">dannyyyy</u> has a stand alone calculator. <b class="Highlight"><a title="SWI is a fan project, i have not inspected every line of code of this stand alone. However at the time of writing i have no reason to doubt him." href="https://www.mediafire.com/file/basxe7817egzz29/X4-SWI_Station_Calculator_0_5.exe/file">Hover for info</a></b><br>
-					</div>
-					</div>
-				</div></div>
-				<div class="mt-5"><b class="Highlight F22 mt-5"><u>The code:</u></b><br>
-				<div class="In mt-5">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Bugs</button>
-					<div class="dropdown-menu mw320">
-					<b class="Warnlight">1. </b> There is an odd interaction between population modules and supply modules. (thank you @DD)<br>
-					<i><b class="Warnlight">S</b>tatus: I have narrowed down the bug to the population subroutine.<br></i>
-					<textarea class="Warnlight">N4IgygSggiBcB2BXANsgNOCBhOIoGcBjAU3gBMBLeAcxAwC8BGXABjpHoCZX36A2PjwYBmXMwZ8A7EI4AWUbBBsGs7ouVzm63rJn1ZgxdxUBWPbN3aRZqx0actS3jacjDrjsOm3+e7x/4ADj1gxXEOAE49RjYfYSifRkcNJjUQcP4EgNl/FMCFAJNY7KyU2VDC5Oc0vMsAxgKUiOKUkxcmmt4IqoZA3Oc6vNLeQIrWxpH3PPbeGJbZlk6GGJ7I/oYI4Y2xrsGuqa6Z5c4lu04J5cYdhhNrs/nLrbtGI44TdeePpkYDy9P6Ey/Z57S4XN5PegRMH0QIPDiBf58f6BVb0SRfSQQvioyR3NEgjiSIH8OFo15MOoZSSkl5iXiSVE/aJfK7mGkQzjFDJ8aF8AlcHH/E56c4i/mccmcdzGTx4yTQzhfPiSvGcLIZYSk4So4T/GIQpKMmLRFjEmJ4mIsljQmLkmL84QFDUEsAAFwAnshiAAFABOxAAZnSMGBCABDL1+wMyMCIeBRoNhFgaLARwgAUQDAYTMgAslQqNQAPIAB1dPAAvkA===</textarea>
-					</div>
-					</div>
-				</div>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Code information</button>
-					<div class="dropdown-menu mw320">
-					<b class="Highlight">2373</b> lines of javascript functioning as a database.<br>
-					<b class="Highlight">680</b> lines of javascript most of them dynamic scripts.<br>
-					<b class="Highlight">272</b> lines of css<br>
-					<b class="Highlight">337</b> lines of html
-					</div>
-					</div>
-				</div>
-				</div>
-				<br>
-				<div><b class="Highlight F22"><u>Outro:</u></b><br>
-				<b class="Highlight">1.</b> This website has been coded by <b class="Highlight C-H" title="I live in the EU, been sick for many years, but recovering finally. Have a broad IT knowledge and programming is just a side hobby.">Redisia</b>. I really welcome people dropping me a line if they like it or known an improvement!<br>
-				<b class="Highlight">2.</b> I do not hold any copyrights over 'x4' and 'star wars'.<br>
-				<b class="Highlight">3.</b> If you want an update or use part of my work. You can supply me or ask me.<br>
-				<b class="Highlight">4.</b> This will not work without javascript enabled.<br>
-				<b class="Highlight">5.</b> <u>Note: I am currently in a study, work full time and have family drama. I am currently in maintenace mode.</u><br><br><br>
-				<b class="Highlight F22"><u>Special thanks:</u></b><br>
-				<b class="Highlight">1.</b> Adding some modules and fixing typo's <b class="Highlight C-H" title="Honestly mate, a lot of respect for going and figuring out the code. I had to improvise to make this without a web-host so coding is unconventional.">Apklittledog</b>
+		<div class="TabData">
+			<div class="AppGrid">
+				<div class="App01">
+					<div id="ModuleContainer" class="InBl"><select id="SimpleModules" class="SRA w200 h40"></select></div>
+					<div id="SortContainer" class="InBl"> Sort by:
+						<select id="SimpleSorterA" class=" SRB Sort h40 w100">
+							<option value="Name" class="OpSith">Alphabet</option>
+							<option value="Style">Faction</option>
+							<option value="Tier">Tier</option>
+							<option value="Type"selected>Type</option>
+						</select> Order: 
+						<select id="SimpleSorterB" class="SRC Sort h40 w100">
+							<option value="Ascending" selected>Ascending </option>
+							<option value="descending">Descending </option>
+						</select><br>
 					
+					</div>
+					<div id="DataContainer">
+						<table id="DataContent" class="DataContent">
+							<thead>
+								<tr>
+									<th data-sort="Alphabet">Modules</th><th data-sort="Tier" style="display: none;">Tier</th><th data-sort="Type">Type</th><th data-sort="Style" style="display: none;">Faction</th><th data-sort="Input">Number</th><th data-sort="Options">Option</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
 				</div>
-				
-				</div>
-				<div class="TabData">
-					<div class="AppGrid">
-						<div class="App01">
-							<div id="ModuleContainer" class="InBl"><select id="SimpleModules" class="SRA w200 h40"></select></div>
-							<div id="SortContainer" class="InBl"> Sort by:
-								<select id="SimpleSorterA" class=" SRB Sort h40 w100">
-									<option value="Name" class="OpSith">Alphabet</option>
-									<option value="Style">Faction</option>
-									<option value="Tier">Tier</option>
-									<option value="Type"selected>Type</option>
-								</select> Order: 
-								<select id="SimpleSorterB" class="SRC Sort h40 w100">
-									<option value="Ascending" selected>Ascending </option>
-									<option value="descending">Descending </option>
-								</select><br>
-							
-							</div>
-							<div id="DataContainer">
-								<table id="DataContent" class="DataContent">
-									<thead>
-										<tr>
-											<th data-sort="Alphabet">Modules</th><th data-sort="Tier" style="display: none;">Tier</th><th data-sort="Type">Type</th><th data-sort="Style" style="display: none;">Faction</th><th data-sort="Input">Number</th><th data-sort="Options">Option</th>
-										</tr>
-									</thead>
-									<tbody>
-									</tbody>
-								</table>
-							</div>
-						</div>
-						<div class="App02">
-							<div id="CalcContainer" class="ExMenu DisNonC wfit">
-								<div><b class="Highlight">Total resources</b></div>
-								<div>
-									<table id="CalcContent" class="DataContent">
-										<thead>
-											<tr>
-												<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
-											</tr>
-										</thead>
-										<tbody>	
-										</tbody>
-									</table>
-								</div>
-							</div>
-						</div>
-						<div class="App03">
-							<div id="ConstructionContainer" class="ExMenu DisNonC mw375" style>
-								<div><b class="Highlight">Construction resources</b></div>
-								<div>
-									<table id="ConstructionContent" class="DataContent">
-										<tbody>	
-										</tbody>
-									</table>
-								</div>
-							</div>
-							<div id="PopulationContainer" class="ExMenu DisNonC mw375">
-								<div><b class="Highlight">Population</b></div>
-								<div>
-									<table id="PopulationContent" class="DataContent">
-										<tbody>	
-										</tbody>
-									</table>
-								</div>
-							</div>
-							<div id="RawContainer" class="ExMenu DisNonC mw375 ExMenu DisNonC mw375A">
-								<div><b class="Highlight">Raw Resources</b></div>
-								<div>
-									<table id="RawContent" class="DataContent">
-										<thead>
-											<tr >
-												<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u><th><u class="Highlight">Storage Tot</u></th>
-											</tr>
-										</thead>
-										<tbody>	
-										</tbody>
-									</table>
-								</div>
-							</div>
+				<div class="App02">
+					<div id="CalcContainer" class="ExMenu DisNonC wfit">
+						<div><b class="Highlight">Total resources</b></div>
+						<div>
+							<table id="CalcContent" class="DataContent">
+								<thead>
+									<tr>
+										<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
+									</tr>
+								</thead>
+								<tbody>	
+								</tbody>
+							</table>
 						</div>
 					</div>
 				</div>
-				<div class="TabData">
-				<div>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Row Filter</button>
-					<div class="dropdown-menu mw320" id="SRow"></div></div>
-				</div>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Column Filter</button>
-					<div class="dropdown-menu mw320" id="SColumn"></div>
-					</div>
-				</div>
-				<div class="In">
-					<div class="dropdown In">
-					<button class="Drop-But dropdown-button">Details</button>
-					<div class="dropdown-menua mw450" id="SColumn">
-						<div id="CalcContainera" class="ExMenu DisNonC wfit">
-								<div class="inb"><b class="Highlight">Total resources</b></div>
-								<div class="inb">
-									<table id="CalcContenta" class="DataContent">
-										<thead>
-											<tr>
-												<th></th><th>Resource</th><th class="Num"><u class="Highlight">Input</u></th><th class="Num" data-sort="Input"><u class="Highlight">Output</u></th><th class="Num"><u class="Highlight">Difference</u></th>
-											</tr>
-										</thead>
-										<tbody>	
-										</tbody>
-									</table>
-								</div>
-						</div>
-						<div id="ConstructionContainera" class="ExMenu DisNonC mw375 mw400" style>
-								<div class="inb"><b class="Highlight">Construction resources</b></div>
-								<div class="inb">
-									<table id="ConstructionContenta" class="DataContent">
-										<tbody>	
-										</tbody>
-									</table>
-								</div>
-						</div>
-						<div id="PopulationContainera" class="ExMenu DisNonC mw375 mw400">
-							<div class="inb"><b class="Highlight">Population</b></div>
-							<div class="inb">
-								<table id="PopulationContenta" class="DataContent">
-									<tbody>	
-									</tbody>
-								</table>
-							</div>
-						</div>
-						<div id="RawContainera" class="ExMenu DisNonC mw375 ExMenuA mw400">
-							<div class="inb"><b class="Highlight">Raw Resources</b></div>
-							<div class="inb">
-								<table id="RawContenta" class="DataContenta">
-									<thead>
-										<tr >
-											<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u><th><u class="Highlight">Storage Tot</u></th>
-										</tr>
-									</thead>
-									<tbody>	
-									</tbody>
-								</table>
-							</div>
+				<div class="App03">
+					<div id="ConstructionContainer" class="ExMenu DisNonC mw375" style>
+						<div><b class="Highlight">Construction resources</b></div>
+						<div>
+							<table id="ConstructionContent" class="DataContent">
+								<tbody>	
+								</tbody>
+							</table>
 						</div>
 					</div>
+					<div id="PopulationContainer" class="ExMenu DisNonC mw375">
+						<div><b class="Highlight">Population</b></div>
+						<div>
+							<table id="PopulationContent" class="DataContent">
+								<tbody>	
+								</tbody>
+							</table>
+						</div>
 					</div>
-				</div>
-				</div>
-				<div id="SpreadContainer"><table id="SpreadTable"></table></div>	
-				</div>
-				<div class="TabData">
-					<h3>Explanation</h3>
-					<div><b class="Highlight">Q: </b>Does <u class="C-H Highlight" title="Efficiency is brought by population and boosts production.">Efficiency</u> work in the calculations?<br>
-					<b class="Highlight">A: </b> yes, set 'Adjust for max Efficiency?' to 'Yes'</div>
-					<div><b class="Highlight">Q: </b>What is this <u class="C-H Highlight" title="Reduction of the modules needed.">downscaling</u>?<br>
-					<b class="Highlight">A: </b>Long story short, the calculator works its way down from most difficult to simplest resource and suggests modules. If you toggle this to <u class="Highlight">'Downscale'</u> it is allowed to reduce your preset values.</div>
-					<div><b class="Highlight">Q: </b>Why select a <u class="C-H Highlight" title="The prefered faction that your module needs to be. Example sith or imperial">module preference</u>? Wont this just clog the UI?<br>
-					<b class="Highlight">A: </b>Yes, it does, but with building materials taken into consideration i noticed significant resource differences for building. So if i want to keep those accurate i have to accomodate for it.</div>
-					<div><b class="Highlight">Q: </b>How accurate is the <u class="C-H Highlight" title="Save the text string on your pc and you can load the station back into the calculator.">in & export</u>?<br>
-					<b class="Highlight">A: </b>Relatively accurate... as long as i dont change anything. It reads all the fields converts that into a string and encodes it for shortening this makes it vunerable for change.</div>
-					<div><b class="Highlight">Q: </b>I have a suggestion.<br>
-					<b class="Highlight">A: </b>You can tag me in discord or find the tread, but please note I am not a proffesional programmer. I work with the tools I know.</div>
-					<div><b class="Highlight">Q: </b>Will you add suggestion.<br>
-					<b class="Highlight">A: </b>I have added a fair bith of suggestions already. Infact v2 is basically a suggestion of people saying 'We like this UI'. And the spreadsheet is rebuild under the same guise.</div>
-					<div><b class="Highlight">Q: </b>How did you build this website?<br>
-					<b class="Highlight">A: </b> I currently do not have a payed host. So this kept me from using backend calculations and data storage. Everything has been build with <u class="Highlight C-H" title="CSS is the language that controls style.">.css</u> <u class="Highlight C-H" title="Is the language that controls interactivity. You click something and something happens? This is languages like JS that do this. (there are many alternatives)">.js</u>. and <u class="Highlight C-H" title="The building blocks of the web page.">.html</u>. This has the added bonus that you can see how i structure the data and <b class="Warnlight">suggest new modules or resources to me</b>.</div>
-					<div><b class="Highlight">Q: </b>I want to give you some data! Where do i find it and how do i structure it?<br>
-					<b class="Highlight">A-1: </b> You can if you want to go through the hassle, unpack the mod files. Or you can check the ingame encyclopedia.<br>
-					<b class="Highlight">A-2: </b> As for how i  set up my data? Check out <a class="Warnlight C-H" title="Github is something most coders both amateur and proffesional are familiar with. You can there see the guts of my website :)" href="https://github.com/R3dpriest/SWI-Calculator/blob/main/Array-DB.js">on this page</a>. Once you see how modules and resources are tied together it become easy.<br>
+					<div id="RawContainer" class="ExMenu DisNonC mw375 ExMenu DisNonC mw375A">
+						<div><b class="Highlight">Raw Resources</b></div>
+						<div>
+							<table id="RawContent" class="DataContent">
+								<thead>
+									<tr >
+										<th>Resource</th><th><u class="Highlight">Input</u></th><th><u class="Highlight">Storage Req</u><th><u class="Highlight">Storage Tot</u></th>
+									</tr>
+								</thead>
+								<tbody>	
+								</tbody>
+							</table>
+						</div>
 					</div>
-					
 				</div>
 			</div>
 		</div>
