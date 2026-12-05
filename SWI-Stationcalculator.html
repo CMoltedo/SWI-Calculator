@@ -10,7 +10,7 @@
 	<script type="text/javascript" src="Basic-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Ship-Scripts.js?v2.0100" defer></script>
 	<script type="text/javascript" src="Array-DB.js?v2.0007"></script>
-	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0103">
+	<link rel="stylesheet" type="text/css" href="Calc-Style.css?v2.0104">
     <title>SWI - Station calculator V2.01</title>
 </head>
 <body>
@@ -104,12 +104,12 @@
 	</div>
     <div class="Gr-item3">
 		<div class="Op2 h100i">
-			<div Class="OpCon"><div class="C-H" title="Recalculate automatically whenever a module quantity changes."><label for="AutoCalc">Auto-calculate</label></div><div><input type="checkbox" id="AutoCalc"></div></div>
-			<div Class="OpCon"><div class="C-H" title="Select this style module, and if its not arround grab any other.">Module preference: </div><div><select class="h40 w100" id="StylePref"></select></div></div>
-			<div Class="OpCon"><div class="C-H" title="Can I downscale your own input if calculations suggest you need less?">Downscaling allowed: </div><div><select class="h40 w100" id="ScalePref"><option value="0">No keep it</option><option value="1" selected>Downscale</option></select></div></div>
-			<div Class="OpCon"><div class="C-H" title="Every sector has a % of sunlight. Usually between (0-400%)">Sunlight (%): </div><div><input id="SunPref" class="h34 w100" type="number" value="100"></div></div>
-			<div Class="OpCon"><div class="C-H" title="This will give you lower modulese, because it assumes each module runs on peak Efficiency. If you select this and do not meet population requirements... your station will be inefficient.">Adjust for max Efficiency?</div><div><select id="CalcEffPref" class="h40 w100"><option value="0">No</option><option value="1">Yes</option></select></div></div>
-			<div Class="OpCon"><div class="C-H" title="Partially implemented">[Experimental] Mining Ships</div><div><select class="h40 w100" id="MiningOpt"><option value="0">No</option><option value="1">Yes</option></select></div></div>
+			<div class="OpCon"><label for="AutoCalc" title="Recalculate whenever a module quantity changes.">Auto-calculate</label><div class="OpCtl"><input type="checkbox" id="AutoCalc"></div></div>
+			<div class="OpCon"><label for="ScalePref" title="Allow the calculator to lower module counts you entered when fewer are needed.">Downscale modules</label><div class="OpCtl"><select id="ScalePref"><option value="1" selected>Yes</option><option value="0">No, keep mine</option></select></div></div>
+			<div class="OpCon"><label for="StylePref" title="Suggest modules of this faction first. Another faction is used when none exists.">Preferred faction</label><div class="OpCtl"><select id="StylePref"></select></div></div>
+			<div class="OpCon"><label for="SunPref" title="Sector sunlight level, usually 0&ndash;400%. Scales solar energy output.">Sunlight (%)</label><div class="OpCtl"><input id="SunPref" type="number" value="100"></div></div>
+			<div class="OpCon"><label for="CalcEffPref" title="Assume every module runs at peak efficiency, which needs enough population. Suggests fewer modules.">Assume max efficiency</label><div class="OpCtl"><select id="CalcEffPref"><option value="0">No</option><option value="1">Yes</option></select></div></div>
+			<div class="OpCon"><label for="MiningOpt" title="Partially implemented: only the ship and sector selectors work so far.">Mining ships (experimental)</label><div class="OpCtl"><select id="MiningOpt"><option value="0">No</option><option value="1">Yes</option></select></div></div>
 		</div>
 	</div>
 	<div class="Gr-item4">
